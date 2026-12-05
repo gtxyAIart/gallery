@@ -25,7 +25,7 @@ const SITE = {
   platforms: [
     { label: "公众号",  value: "攻藤新一AIart", href: "" },
     { label: "抖音",    value: "待补充", href: "" },
-    { label: "B站 1号", value: "攻藤新一wallpaper", note: "动态壁纸", href: "" },
+    { label: "B站 1号", value: "攻藤新一wallpaper", note: "动态壁纸", href: "https://b23.tv/UzzpZhb" },
     { label: "B站 2号", value: "攻藤新一AIart",     note: "竖屏壁纸", href: "" },
     { label: "小红书",  value: "27299521052", note: "动态壁纸", href: "" }
   ],
