@@ -3,6 +3,7 @@
    ------------------------------------------------------------
    contacts  联系方式，value 填号码，href 可留空（留空就只是文字）
    platforms 各平台账号，href 填主页链接，点击可跳转
+             note 可选，写一行小字说明（比如「动态壁纸」）
    stats     底部数据条，value 是数字/价格，label 是说明
    ============================================================ */
 
@@ -16,15 +17,17 @@ const SITE = {
   intro: "",
 
   contacts: [
-    { label: "QQ",   value: "待补充", href: "" },
-    { label: "微信", value: "待补充", href: "" }
+    { label: "QQ 1号", value: "3082745463",  href: "" },
+    { label: "QQ 2号", value: "3770117683",  href: "" },
+    { label: "微信",   value: "gtxyAIart2778", href: "" }
   ],
 
   platforms: [
-    { label: "公众号", value: "待补充", href: "" },
-    { label: "抖音",   value: "待补充", href: "" },
-    { label: "B站",    value: "待补充", href: "" },
-    { label: "小红书", value: "待补充", href: "" }
+    { label: "公众号",  value: "攻藤新一AIart", href: "" },
+    { label: "抖音",    value: "待补充", href: "" },
+    { label: "B站 1号", value: "攻藤新一wallpaper", note: "动态壁纸", href: "" },
+    { label: "B站 2号", value: "攻藤新一AIart",     note: "竖屏壁纸", href: "" },
+    { label: "小红书",  value: "27299521052", note: "动态壁纸", href: "" }
   ],
 
   note: "付费图集包会持续更新，免费图固定不更新，还有定制 LoRA 代训练服务",

@@ -298,6 +298,13 @@
     el.appendChild(k);
     el.appendChild(v);
 
+    if (item.note) {
+      var note = document.createElement('span');
+      note.className = 'icard-note';
+      note.textContent = item.note;
+      el.appendChild(note);
+    }
+
     if (isLink) {
       var arrow = document.createElement('span');
       arrow.className = 'icard-arrow';

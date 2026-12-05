@@ -312,11 +312,11 @@ img { max-width: 100%; }
 
 .intro-cards {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   gap: 12px;
 }
 
-.intro-cards--wide { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.intro-cards--wide { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
 
 .icard {
   position: relative;
@@ -353,6 +353,18 @@ a.icard:hover {
   font-size: 15px;
   font-weight: 500;
   overflow-wrap: anywhere;
+}
+
+/* 卡片里的一行小注释，比如「动态壁纸」 */
+.icard-note {
+  align-self: flex-start;
+  margin-top: 1px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  color: var(--text-2);
 }
 
 .icard-lg .icard-k { font-size: 12px; }

@@ -116,15 +116,17 @@ const SITE = {
   intro: "",                         // 一句话介绍，留空就不显示
 
   contacts: [
-    { label: "QQ",   value: "123456789", href: "" },
-    { label: "微信", value: "your-wechat", href: "" }
+    { label: "QQ 1号", value: "3082745463",   href: "" },
+    { label: "QQ 2号", value: "3770117683",   href: "" },
+    { label: "微信",   value: "gtxyAIart2778", href: "" }
   ],
 
   platforms: [
-    { label: "公众号", value: "@你的号", href: "https://..." },
-    { label: "抖音",   value: "@你的号", href: "" },
-    { label: "B站",    value: "@你的号", href: "" },
-    { label: "小红书", value: "@你的号", href: "" }
+    { label: "公众号",  value: "攻藤新一AIart", href: "" },
+    { label: "抖音",    value: "待补充", href: "" },
+    { label: "B站 1号", value: "攻藤新一wallpaper", note: "动态壁纸", href: "" },
+    { label: "B站 2号", value: "攻藤新一AIart",     note: "竖屏壁纸", href: "" },
+    { label: "小红书",  value: "27299521052",      note: "动态壁纸", href: "" }
   ],
 
   note: "付费图集包会持续更新，免费图固定不更新，还有定制 LoRA 代训练服务",
@@ -141,9 +143,9 @@ const SITE = {
 要点：
 
 - `value` 是显示出来的文字，`href` 填了就变成可点链接（新标签打开），留空就是纯文字。
-- 联系方式加第三个，往 `contacts` 里再加一个 `{ ... }` 就行，布局自动排。
-- 平台账号桌面四个一排，手机自动两列。
-- 现在填的是「待补充」，改完保存刷新就生效。
+- `note` 可选：在卡片底部加一枚小圆角标签，用来区分同平台的不同账号（如「动态壁纸」「竖屏壁纸」）。
+- 联系方式加第四个，往 `contacts` 里再加一个 `{ ... }` 就行，布局自动排。
+- 平台账号桌面自动排一行（现在 5 个刚好一行），手机自动两列。
 
 ### 列表区标题
 
