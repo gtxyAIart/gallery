@@ -40,6 +40,12 @@
     '<circle cx="8.6" cy="10" r="1.7"/>' +
     '<path d="M4 16.5l4.8-4.2 3.7 3.2 3.1-2.6L20 16"/></svg>';
 
+  var ICON_AI =
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" ' +
+    'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+    '<path d="M11 3.5l1.6 4.2 4.2 1.6-4.2 1.6L11 15.1l-1.6-4.2L5.2 9.3l4.2-1.6z"/>' +
+    '<path d="M18 15.2l.75 2.05L20.8 18l-2.05.75L18 20.8l-.75-2.05L15.2 18l2.05-.75z"/></svg>';
+
   /* ---------- 状态 ---------- */
   var state = { query: '', tag: '全部' };
   var homeScroll = 0;
@@ -78,11 +84,107 @@
     return m ? m[1] + '.' + m[2] + '.' + m[3] : String(v);
   }
 
-  // 图片加载失败时自动切成占位块，避免满屏破图
+  /* ============================================================
+     图片：清单 / 尺寸 / 失败兜底
+     ------------------------------------------------------------
+     images.manifest.js 由 tools/optimize.py 生成，记录每张图的 WebP
+     缩略图和大图路径。没有这个文件页面照样能用，只是直接加载原图。
+     ============================================================ */
+
+  var MANIFEST =
+    (typeof IMG_MANIFEST !== 'undefined' && IMG_MANIFEST && typeof IMG_MANIFEST === 'object')
+      ? IMG_MANIFEST
+      : {};
+
+  // 栅格每格的实际宽度，让浏览器按屏幕挑合适尺寸的缩略图
+  var THUMB_SIZES =
+    '(min-width: 1180px) 220px, (min-width: 900px) 24vw, ' +
+    '(min-width: 620px) 31vw, 46vw';
+
+  function manifestKey(p) {
+    return String(p || '').replace(/^\.?\//, '');
+  }
+
+  function entryFor(src) {
+    var m = MANIFEST[manifestKey(src)];
+    return (m && typeof m === 'object') ? m : null;
+  }
+
+  // "2048 × 2048" → { w: 2048, h: 2048 }，用于占住位置避免布局抖动
+  function dimsFrom(work) {
+    var m = String((work && work.size) || '').match(/(\d+)\s*[×xX]\s*(\d+)/);
+    return m ? { w: parseInt(m[1], 10), h: parseInt(m[2], 10) } : null;
+  }
+
+  function isAI(work) {
+    return !work || work.ai !== false;
+  }
+
+  // 加载失败：先退回原图，原图也挂掉才切成占位块，避免满屏破图
   function attachFallback(img, box) {
-    img.addEventListener('error', function () {
+    img.addEventListener('error', function onError() {
+      var fallback = img.getAttribute('data-fallback');
+      if (fallback && img.getAttribute('data-retried') !== '1') {
+        img.setAttribute('data-retried', '1');
+        // 不摘掉 srcset 的话，浏览器还会按 srcset 重新挑那张 404 的图
+        img.removeAttribute('srcset');
+        img.removeAttribute('sizes');
+        img.src = fallback;
+        return;
+      }
+      img.removeEventListener('error', onError);
       box.classList.add('is-placeholder');
-    }, { once: true });
+    });
+  }
+
+  /* kind: 'thumb' 列表缩略图 / 'view' 详情图 / 'full' 灯箱大图 */
+  function makeImage(src, kind, opts) {
+    opts = opts || {};
+
+    var entry = entryFor(src);
+    var dims = dimsFrom(opts.work) || {};
+    var img = document.createElement('img');
+
+    img.alt = opts.alt || '作品图';
+    img.loading = opts.eager ? 'eager' : 'lazy';
+    img.decoding = 'async';
+    if (opts.eager) img.setAttribute('fetchpriority', 'high');
+    img.width = (entry && entry.w) || dims.w || 800;
+    img.height = (entry && entry.h) || dims.h || 800;
+
+    if (opts.box) attachFallback(img, opts.box);
+
+    if (!src) return img;
+
+    // 原图留着兜底：WebP 万一缺失，自动回落到 jpg/png
+    img.setAttribute('data-fallback', src);
+
+    if (kind === 'thumb' && entry && entry.thumb && entry.thumb.length) {
+      img.srcset = entry.thumb.map(function (t) {
+        return t[1] + ' ' + t[0] + 'w';
+      }).join(', ');
+      img.sizes = opts.sizes || THUMB_SIZES;
+      img.src = entry.thumb[entry.thumb.length - 1][1];
+      return img;
+    }
+
+    if (entry) {
+      var derived = (kind === 'full' ? entry.full : entry.view) || entry.view;
+      if (derived) {
+        img.src = derived;
+        return img;
+      }
+    }
+
+    img.src = src;
+    return img;
+  }
+
+  function aiBadge() {
+    var badge = document.createElement('span');
+    badge.className = 'ai-badge';
+    badge.textContent = 'AI 生成';
+    return badge;
   }
 
   function placeholderNode(label) {
@@ -96,27 +198,23 @@
      列表：封面 / 卡片
      ============================================================ */
 
-  function createCover(work) {
+  function createCover(work, eager) {
     var box = document.createElement('div');
     box.className = 'cover';
     box.style.setProperty('--hue', String(work.hue == null ? 220 : work.hue));
 
-    var img = document.createElement('img');
-    img.alt = work.title || '作品图';
-    img.loading = 'lazy';
-    img.decoding = 'async';
-    img.width = 800;
-    img.height = 800;
-    attachFallback(img, box);
+    var img = makeImage(work.cover, 'thumb', {
+      alt: work.title || '作品图',
+      box: box,
+      work: work,
+      eager: !!eager
+    });
 
-    if (work.cover) {
-      img.src = work.cover;
-    } else {
-      box.classList.add('is-placeholder');
-    }
+    if (!work.cover) box.classList.add('is-placeholder');
 
     box.appendChild(img);
     box.appendChild(placeholderNode('作品图'));
+    if (isAI(work)) box.appendChild(aiBadge());
     return box;
   }
 
@@ -126,7 +224,7 @@
     card.href = '#/work/' + encodeURIComponent(work.id);
     card.style.animationDelay = Math.min(index * 45, 400) + 'ms';
 
-    card.appendChild(createCover(work));
+    card.appendChild(createCover(work, index === 0));
 
     var body = document.createElement('div');
     body.className = 'card-body';
@@ -273,18 +371,18 @@
     var fig = document.createElement('figure');
     fig.style.setProperty('--hue', String(work.hue == null ? 220 : work.hue));
 
-    var img = document.createElement('img');
-    img.alt = work.title + (total > 1 ? ' 第 ' + (i + 1) + ' 张' : '');
-    img.loading = i === 0 ? 'eager' : 'lazy';
-    img.decoding = 'async';
-    img.addEventListener('error', function () {
-      fig.classList.add('is-placeholder');
-    }, { once: true });
+    var caption = work.title + (total > 1 ? ' · ' + (i + 1) + '/' + total : '');
+
+    var img = makeImage(src, 'view', {
+      alt: work.title + (total > 1 ? ' 第 ' + (i + 1) + ' 张' : ''),
+      box: fig,
+      work: work,
+      eager: i === 0
+    });
 
     if (src) {
-      img.src = src;
       img.addEventListener('click', function () {
-        openLightbox(src, work.title + (total > 1 ? ' · ' + (i + 1) + '/' + total : ''));
+        openLightbox(src, caption);
       });
     } else {
       fig.classList.add('is-placeholder');
@@ -292,6 +390,7 @@
 
     fig.appendChild(img);
     fig.appendChild(placeholderNode(total > 1 ? '详细图 ' + (i + 1) : '详细图'));
+    if (isAI(work)) fig.appendChild(aiBadge());
     return fig;
   }
 
@@ -330,6 +429,18 @@
         tagWrap.appendChild(s);
       });
       detailEl.appendChild(tagWrap);
+    }
+
+    // AI 生成标识（显式）：详情页顶部说明，同时说明所用工具
+    if (isAI(work)) {
+      var note = document.createElement('p');
+      note.className = 'ai-note';
+      note.innerHTML = ICON_AI;
+      var noteText = document.createElement('span');
+      noteText.textContent =
+        '本作品由生成式人工智能（' + (work.tool || 'AI 绘画工具') + '）生成，非手绘原作。';
+      note.appendChild(noteText);
+      detailEl.appendChild(note);
     }
 
     var gal = (work.gallery && work.gallery.length) ? work.gallery.slice() : [];
@@ -390,11 +501,26 @@
 
   function openLightbox(src, caption) {
     if (typeof lightbox.showModal !== 'function') return;
-    lbImg.src = src;
+
+    var entry = entryFor(src);
+    var big = (entry && entry.full) || src;
+
+    lbImg.setAttribute('data-fallback', src || '');
+    lbImg.removeAttribute('data-retried');
+    lbImg.src = big;
     lbImg.alt = caption || '';
     lbCaption.textContent = caption || '';
     lightbox.showModal();
   }
+
+  // 灯箱大图同样带兜底：大图缺失就退回详情页那张
+  lbImg.addEventListener('error', function () {
+    var fallback = lbImg.getAttribute('data-fallback');
+    if (fallback && lbImg.getAttribute('data-retried') !== '1') {
+      lbImg.setAttribute('data-retried', '1');
+      lbImg.src = fallback;
+    }
+  });
 
   lbClose.addEventListener('click', function () { lightbox.close(); });
 

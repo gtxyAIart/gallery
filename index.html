@@ -14,9 +14,12 @@
 <meta property="og:description" content="收录赛博朋克、国风、超现实等系列作品，点开可看大图与创作笔记。">
 <meta name="twitter:card" content="summary_large_image">
 
+<meta name="robots" content="index, follow">
+<meta name="ai-generated" content="true">
+<link rel="canonical" href="https://gtxyaiart.github.io/gallery/">
+
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23d9480f'/><circle cx='16' cy='16' r='7' fill='%23f6f6f3'/></svg>">
 <link rel="stylesheet" href="style.css">
-<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
 </head>
 <body>
 
@@ -100,6 +103,7 @@
 
 <footer class="footer">
   <p>纯静态页面，没有后台，也不收钱。改 <code>data.js</code> 就能加作品。</p>
+  <p class="footer-ai">本站全部作品由生成式人工智能（AI）创作，图片上均标注「AI 生成」。作品仅作个人创作记录与展示，不用于任何商业用途。</p>
 </footer>
 
 <!-- 看图放大 -->
@@ -114,6 +118,8 @@
 </dialog>
 
 <script src="data.js"></script>
+<!-- 下面这个文件由 tools/optimize.py 自动生成，没有它页面也能正常工作（只是用原图） -->
+<script src="images.manifest.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

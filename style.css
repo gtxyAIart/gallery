@@ -353,6 +353,24 @@ img { max-width: 100%; }
 .cover.is-placeholder .ph { display: flex; }
 .cover.is-placeholder img { visibility: hidden; }
 
+/* AI 生成标识（显式标识，卡片角标） */
+.ai-badge {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  z-index: 2;
+  padding: 3px 7px;
+  border-radius: 5px;
+  background: rgba(0, 0, 0, 0.58);
+  color: #fff;
+  font-size: 10.5px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
 .card-body {
   display: flex;
   flex-direction: column;
@@ -488,6 +506,29 @@ img { max-width: 100%; }
 }
 .detail-tags .tag { padding: 4px 8px; font-size: 12px; }
 
+/* AI 生成标识（详情页说明） */
+.ai-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  max-width: 630px;
+  margin: 0 0 24px;
+  padding: 10px 13px;
+  border: 0.5px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface-2);
+  color: var(--text-2);
+  font-size: 12.5px;
+  line-height: 1.62;
+}
+.ai-note svg {
+  flex: none;
+  width: 15px;
+  height: 15px;
+  margin-top: 2px;
+  color: var(--text-3);
+}
+
 .detail figure {
   position: relative;
   margin: 0 0 14px;
@@ -582,6 +623,13 @@ img { max-width: 100%; }
   font-size: 12.5px;
 }
 .footer p { margin: 0; }
+.footer p + p { margin-top: 7px; }
+.footer-ai {
+  max-width: 48em;
+  font-size: 11.5px;
+  line-height: 1.7;
+  color: var(--text-3);
+}
 .footer code {
   padding: 1px 5px;
   border-radius: 4px;
