@@ -689,8 +689,16 @@ img { max-width: 100%; }
 /* ---------------- 移动端微调 ---------------- */
 
 @media (max-width: 560px) {
-  .topbar-inner { gap: 10px; padding: 0 14px; }
-  .brand-name { display: none; }
+  .topbar-inner { gap: 9px; padding: 0 14px; }
+  /* 站名较长，小屏不隐藏，改为缩小字号并优先保证完整显示 */
+  .brand { flex: 0 0 auto; gap: 7px; max-width: 48%; }
+  .brand-name {
+    font-size: 12.5px;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
   .search { max-width: none; }
   .view { padding: 0 14px 60px; }
   .hero { padding: 30px 0 18px; }

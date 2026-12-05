@@ -1,5 +1,5 @@
 /* ============================================================
-   画室 · 页面逻辑
+   攻藤新一AI画廊 · 页面逻辑
    一般不需要改这个文件，改 data.js 就够了
    ============================================================ */
 
@@ -319,7 +319,7 @@
       gridEl.appendChild(createCard(work, i));
     });
 
-    countEl.textContent = String(items.length);
+    if (countEl) countEl.textContent = String(items.length);
 
     if (items.length === 0) {
       emptyEl.hidden = false;
@@ -463,7 +463,7 @@
     }
 
     renderPager(idx);
-    document.title = (work.title || '作品') + ' · 画室';
+    document.title = (work.title || '作品') + ' · 攻藤新一AI画廊';
   }
 
   function renderPager(idx) {
@@ -552,7 +552,7 @@
   function showHome() {
     detailView.hidden = true;
     galleryView.hidden = false;
-    document.title = '画室 · AI 绘画作品集';
+    document.title = '攻藤新一AI画廊';
     scrollToY(homeScroll);
   }
 
