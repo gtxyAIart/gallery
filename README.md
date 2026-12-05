@@ -132,14 +132,27 @@ document.title = (work.title || '作品') + ' · 画室';
 
 **验证方式**：直接打开那个网址，能看到作品列表就成了。
 
-### 让裸域名也跳过来（可选）
+### 裸域名跳转（已部署好，无需操作）
 
-现在访问 `https://你的用户名.github.io`（不带 `/gallery/`）会是 GitHub 的 404 页。想让它自动跳进来，多建一个仓库：
+现在两个地址都能用：
 
-1. 新建仓库，名字**必须**是 `你的用户名.github.io`（比如 `gtxyaiart.github.io`），这是 GitHub 认的用户主页仓库
-2. 把本项目的 `root-redirect/index.html` 复制进去，作为仓库根目录的 `index.html`
-3. 同样在 Settings → Pages 里开启，Branch 选 `main`、目录选 `/ (root)`
-4. 等一会儿，访问裸域名就会自动跳到 `/gallery/`，链接里的 `#/work/xxx` 也会一起带过去
+| 地址 | 行为 |
+|---|---|
+| `https://gtxyaiart.github.io/` | 自动跳到 `/gallery/`，带 `#/work/xxx` 也一起带过去 |
+| `https://gtxyaiart.github.io/gallery/` | 直接进画廊 |
+
+原理：GitHub Pages 的项目站只能跑在 `/<仓库名>/` 子路径下，`/` 根路径归"用户主页仓库"所有。
+所以另外建了一个仓库 `gtxyAIart.github.io`，里面只放一个跳转页。它在本机的路径是：
+
+```
+C:/Users/dingjiahao/WorkBuddy/gtxyAIart.github.io/
+```
+
+这个目录不属于本项目，是独立的 git 仓库。本项目里的 `root-redirect/index.html` 是它的源文件副本，
+改完记得同步过去再推一次。
+
+以后画廊路径变了（比如改仓库名），要改两处：`root-redirect/index.html` 里的
+`location.replace(...)` 那一行，和 `<meta http-equiv="refresh">` 那一行。
 
 **常见失败原因**：
 - 首页 404 → 文件名不是 `index.html`，或者文件放在了子文件夹里
