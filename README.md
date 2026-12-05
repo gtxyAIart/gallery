@@ -22,9 +22,9 @@ python -m http.server 8000
 
 | 文件 | 作用 | 你要不要动它 |
 |---|---|---|
-| `index.html` | 页面骨架 | 改站名、文案时动 |
+| `index.html` | 页面骨架 | 改站名、列表区文案时动 |
 | `style.css` | 全部样式 | 想换配色时动 |
-| `data.js` | **作品数据** | **99% 的时间只改这个** |
+| `data.js` | **作品数据 + 开头界面信息（`SITE`）** | **99% 的时间只改这个** |
 | `app.js` | 渲染、搜索、路由 | 不用动 |
 | `images/` | 放你的画 | 往里丢图 |
 | `tools/optimize.py` | 把原图压成 WebP 缩略图，生成 `images.manifest.js` | 加完图跑一次 |
@@ -87,21 +87,73 @@ python tools/optimize.py
 
 ---
 
-## 四、改站名和文案
+## 四、改站名、开头界面和文案
 
-在 `index.html` 里搜这几处：
+### 站名
 
-- `<title>画室 · AI 绘画作品集</title>` — 浏览器标签页的标题
-- `<span class="brand-name">画室</span>` — 左上角站名
-- `<h1>AI 绘画作品集</h1>` — 首页大标题
-- `<p class="hero-sub">` — 首页那行说明
-- `<meta name="description">` — 给搜索引擎看的简介
+`index.html` 里搜这几处：
 
-记得把 `app.js` 里这两处也一起改掉：
+- `<title>攻藤新一 AIart</title>` — 浏览器标签页标题
+- `<span class="brand-name">攻藤新一 AIart</span>` — 左上角站名
+- `<meta name="description">` 和 `<meta property="og:title">` — 搜索引擎与分享卡片
+
+`app.js` 里还有两处：
 
 ```js
-document.title = '画室 · AI 绘画作品集';
-document.title = (work.title || '作品') + ' · 画室';
+document.title = '攻藤新一 AIart';
+document.title = (work.title || '作品') + ' · 攻藤新一 AIart';
+```
+
+### 开头界面（联系方式 / 平台账号 / 数据条）
+
+首页最上面那一屏，内容全部来自 `data.js` 顶部的 `SITE` 对象，**只改这一个地方就够了**：
+
+```js
+const SITE = {
+  tagline: "二次元AICG内容创作者",   // 标题上方的小标签
+  name: "攻藤新一",                  // 大字前半段（粗体）
+  nameAccent: "AIart",               // 大字后半段（主色、细体）
+  intro: "",                         // 一句话介绍，留空就不显示
+
+  contacts: [
+    { label: "QQ",   value: "123456789", href: "" },
+    { label: "微信", value: "your-wechat", href: "" }
+  ],
+
+  platforms: [
+    { label: "公众号", value: "@你的号", href: "https://..." },
+    { label: "抖音",   value: "@你的号", href: "" },
+    { label: "B站",    value: "@你的号", href: "" },
+    { label: "小红书", value: "@你的号", href: "" }
+  ],
+
+  note: "付费图集包会持续更新，免费图固定不更新，还有定制 LoRA 代训练服务",
+
+  stats: [
+    { value: "12",  label: "张免费图" },
+    { value: "6",   label: "付费图集包" },
+    { value: "50¥", label: "LoRA 代训练" },
+    { value: "1–3¥", label: "定制 / 张 · 10 张起定" }
+  ]
+};
+```
+
+要点：
+
+- `value` 是显示出来的文字，`href` 填了就变成可点链接（新标签打开），留空就是纯文字。
+- 联系方式加第三个，往 `contacts` 里再加一个 `{ ... }` 就行，布局自动排。
+- 平台账号桌面四个一排，手机自动两列。
+- 现在填的是「待补充」，改完保存刷新就生效。
+
+### 列表区标题
+
+`index.html` 里这一块，改文案直接改这里：
+
+```html
+<div class="section-head">
+  <h2>付费图集包合集</h2>
+  <p>图集有彩蛋但不含NSFW，合集仅供浏览不能下单，需要购买可从上方微信、QQ联系我，图集会持续更新～</p>
+</div>
 ```
 
 ---

@@ -1,5 +1,5 @@
 /* ============================================================
-   攻藤新一AI画廊 · 页面逻辑
+   攻藤新一 AIart · 页面逻辑
    一般不需要改这个文件，改 data.js 就够了
    ============================================================ */
 
@@ -275,6 +275,125 @@
     return out;
   }
 
+  /* ---------- 开头界面 ---------- */
+
+  function introCard(item, big) {
+    var isLink = !!item.href;
+    var el = document.createElement(isLink ? 'a' : 'div');
+    el.className = 'icard' + (big ? ' icard-lg' : '');
+    if (isLink) {
+      el.href = item.href;
+      el.target = '_blank';
+      el.rel = 'noopener noreferrer';
+    }
+
+    var k = document.createElement('span');
+    k.className = 'icard-k';
+    k.textContent = item.label || '';
+
+    var v = document.createElement('span');
+    v.className = 'icard-v';
+    v.textContent = item.value || '';
+
+    el.appendChild(k);
+    el.appendChild(v);
+
+    if (isLink) {
+      var arrow = document.createElement('span');
+      arrow.className = 'icard-arrow';
+      arrow.setAttribute('aria-hidden', 'true');
+      arrow.textContent = '↗';
+      el.appendChild(arrow);
+    }
+    return el;
+  }
+
+  function introSection(title, cards, mod) {
+    var sec = document.createElement('section');
+    sec.className = 'intro-sec';
+
+    var h = document.createElement('h2');
+    h.className = 'intro-label';
+    h.textContent = title;
+    sec.appendChild(h);
+
+    var row = document.createElement('div');
+    row.className = 'intro-cards' + (mod ? ' intro-cards--' + mod : '');
+    cards.forEach(function (c) { row.appendChild(c); });
+    sec.appendChild(row);
+    return sec;
+  }
+
+  function renderIntro() {
+    var el = document.getElementById('intro');
+    if (!el || typeof SITE === 'undefined' || !SITE) return;
+
+    // 左上角小标签
+    var chip = document.createElement('p');
+    chip.className = 'intro-chip';
+    var dot = document.createElement('i');
+    dot.setAttribute('aria-hidden', 'true');
+    chip.appendChild(dot);
+    chip.appendChild(document.createTextNode(SITE.tagline || ''));
+    el.appendChild(chip);
+
+    // 大字标题
+    var h1 = document.createElement('h1');
+    h1.className = 'intro-title';
+    h1.appendChild(document.createTextNode(SITE.name || ''));
+    if (SITE.nameAccent) {
+      var acc = document.createElement('span');
+      acc.className = 'intro-accent';
+      acc.textContent = ' ' + SITE.nameAccent;
+      h1.appendChild(acc);
+    }
+    el.appendChild(h1);
+
+    // 一句话介绍（留空则不显示）
+    if (SITE.intro) {
+      var lede = document.createElement('p');
+      lede.className = 'intro-lede';
+      lede.textContent = SITE.intro;
+      el.appendChild(lede);
+    }
+
+    if ((SITE.contacts || []).length) {
+      el.appendChild(introSection('联系方式', SITE.contacts.map(function (c) {
+        return introCard(c, true);
+      }), 'wide'));
+    }
+
+    if ((SITE.platforms || []).length) {
+      el.appendChild(introSection('各平台账号', SITE.platforms.map(function (p) {
+        return introCard(p, false);
+      }), ''));
+    }
+
+    if (SITE.note) {
+      var note = document.createElement('p');
+      note.className = 'intro-note';
+      note.textContent = SITE.note;
+      el.appendChild(note);
+    }
+
+    if ((SITE.stats || []).length) {
+      var wrap = document.createElement('div');
+      wrap.className = 'intro-stats';
+      SITE.stats.forEach(function (s) {
+        var box = document.createElement('div');
+        box.className = 'intro-stat';
+        var b = document.createElement('b');
+        b.textContent = s.value || '';
+        var l = document.createElement('span');
+        l.textContent = s.label || '';
+        box.appendChild(b);
+        box.appendChild(l);
+        wrap.appendChild(box);
+      });
+      el.appendChild(wrap);
+    }
+  }
+
   function renderFilters() {
     filtersEl.innerHTML = '';
     var tags = ['全部'].concat(allTags());
@@ -463,7 +582,7 @@
     }
 
     renderPager(idx);
-    document.title = (work.title || '作品') + ' · 攻藤新一AI画廊';
+    document.title = (work.title || '作品') + ' · 攻藤新一 AIart';
   }
 
   function renderPager(idx) {
@@ -552,7 +671,7 @@
   function showHome() {
     detailView.hidden = true;
     galleryView.hidden = false;
-    document.title = '攻藤新一AI画廊';
+    document.title = '攻藤新一 AIart';
     scrollToY(homeScroll);
   }
 
@@ -585,6 +704,7 @@
      启动
      ============================================================ */
 
+  renderIntro();
   renderFilters();
   renderGrid();
   route();
