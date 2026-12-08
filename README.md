@@ -116,9 +116,9 @@ const SITE = {
   intro: "",                         // 一句话介绍，留空就不显示
 
   contacts: [
-    { label: "QQ 1号", value: "3082745463",  href: "", qr: "images/qr/qq-1.png" },
-    { label: "QQ 2号", value: "3770117683",  href: "", qr: "images/qr/qq-2.png" },
-    { label: "微信",   value: "gtxyAIart2778", href: "", qr: "images/qr/wechat.png" }
+    { label: "QQ 1号", value: "3082745463",  href: "", qr: "images/qr/qq-1.webp", brand: "qq" },
+    { label: "QQ 2号", value: "3770117683",  href: "", qr: "images/qr/qq-2.webp", brand: "qq" },
+    { label: "微信",   value: "gtxyAIart2778", href: "", qr: "images/qr/wechat.webp", brand: "wechat" }
   ],
 
   platforms: [
@@ -143,7 +143,8 @@ const SITE = {
 要点：
 
 - `value` 是显示出来的文字，`href` 填了就变成可点链接（新标签打开），留空就是纯文字。
-- `qr` 填二维码图片路径，整张卡片变成可点，点开弹窗显示二维码（按 Esc 或点空白处关闭）。图片放 `images/qr/`，用英文名。
+- `qr` 填二维码图片路径，整张卡片变成可点，点开弹窗显示二维码（按 Esc 或点空白处关闭）。图片放 `images/qr/`，用英文名，建议 WebP（三张总共 200KB，换成 PNG 会变成 900KB）。
+- `brand` 也可以写在 `contacts` 上：`qq` 蓝、`wechat` 绿。不写就是灰白卡片。
 - `href` 和 `qr` 只填一个：填了 `href` 的卡片走链接，不会弹二维码。
 - `brand` 可选，决定卡片配色，四个值：`wechat` 绿、`douyin` 紫、`bilibili` 粉、`xiaohongshu` 红。不填就是默认灰白卡片。
 - 平台卡片底部会自动带一行小字：填了 `href` 显示「点击跳转 ↗」，没填显示灰色的「链接待补充」——填上链接就自动变，不用改样式。

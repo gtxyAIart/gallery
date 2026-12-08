@@ -411,7 +411,8 @@ a.icard:hover .icard-arrow {
    用 color-mix 把品牌色混进卡片底色：
    深色模式下是「深色渐变 + 品牌色辉光」，浅色模式下是淡淡的品牌色渐变。 */
 
-.icard--wechat      { --brand: #07c160; }  /* 公众号 · 绿 */
+.icard--wechat      { --brand: #07c160; }  /* 公众号 / 微信 · 绿 */
+.icard--qq          { --brand: #12b7f5; }  /* QQ · 蓝 */
 .icard--douyin      { --brand: #8b5cf6; }  /* 抖音 · 紫 */
 .icard--bilibili    { --brand: #fb7299; }  /* B站 · 粉 */
 .icard--xiaohongshu { --brand: #ff2442; }  /* 小红书 · 红 */
@@ -453,7 +454,8 @@ a.icard:hover .icard-arrow {
   color: color-mix(in srgb, var(--brand) 52%, var(--text));
 }
 
-a.icard-brand:hover {
+a.icard-brand:hover,
+button.icard-brand:hover {
   border-color: color-mix(in srgb, var(--brand) 58%, transparent);
   box-shadow: 0 12px 30px color-mix(in srgb, var(--brand) 24%, transparent);
 }

@@ -2,12 +2,13 @@
    站点信息 —— 开头界面的内容都在这里改
    ------------------------------------------------------------
    contacts  联系方式，value 填号码
-             qr   填二维码图片路径，点卡片会弹窗显示（比如 images/qr/qq-1.png）
-             href 留空即可；填了 href 就变成普通链接，不会弹二维码
+             qr    填二维码图片路径，点卡片会弹窗显示（比如 images/qr/qq-1.webp）
+             brand 可选，卡片配色：qq 蓝 / wechat 绿
+             href  留空即可；填了 href 就变成普通链接，不会弹二维码
    platforms 各平台账号，href 填主页链接，点击可跳转
              note  可选，写一行小字说明（比如「动态壁纸」）
-             brand 可选，卡片配色，四个值：
-                   wechat 绿 / douyin 紫 / bilibili 粉 / xiaohongshu 红
+             brand 可选，卡片配色，五个值：
+                   wechat 绿 / qq 蓝 / douyin 紫 / bilibili 粉 / xiaohongshu 红
                    不写就是默认的灰白卡片
    stats     底部数据条，value 是数字/价格，label 是说明
    ============================================================ */
@@ -22,9 +23,9 @@ const SITE = {
   intro: "",
 
   contacts: [
-    { label: "QQ 1号", value: "3082745463",  href: "", qr: "images/qr/qq-1.png" },
-    { label: "QQ 2号", value: "3770117683",  href: "", qr: "images/qr/qq-2.png" },
-    { label: "微信",   value: "gtxyAIart2778", href: "", qr: "images/qr/wechat.png" }
+    { label: "QQ 1号", value: "3082745463",  href: "", qr: "images/qr/qq-1.webp", brand: "qq" },
+    { label: "QQ 2号", value: "3770117683",  href: "", qr: "images/qr/qq-2.webp", brand: "qq" },
+    { label: "微信",   value: "gtxyAIart2778", href: "", qr: "images/qr/wechat.webp", brand: "wechat" }
   ],
 
   platforms: [
