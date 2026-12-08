@@ -280,11 +280,14 @@
   function introCard(item, big) {
     var isLink = !!item.href;
     var el = document.createElement(isLink ? 'a' : 'div');
-    el.className = 'icard' + (big ? ' icard-lg' : '');
+    el.className = 'icard' + (big ? ' icard-lg' : '') +
+      (item.brand ? ' icard-brand icard--' + item.brand : '');
     if (isLink) {
       el.href = item.href;
       el.target = '_blank';
       el.rel = 'noopener noreferrer';
+      el.setAttribute('aria-label',
+        (item.label || '') + ' ' + (item.value || '') + '（新窗口打开）');
     }
 
     var k = document.createElement('span');
@@ -305,7 +308,23 @@
       el.appendChild(note);
     }
 
-    if (isLink) {
+    // 平台卡片底部统一加一行小字：能点的写「点击跳转」，还没填链接的说明一下
+    if (item.brand) {
+      var cta = document.createElement('span');
+      cta.className = 'icard-cta' + (isLink ? '' : ' icard-cta--off');
+      cta.appendChild(document.createTextNode(isLink ? '点击跳转' : '链接待补充'));
+      if (isLink) {
+        var ctaArrow = document.createElement('span');
+        ctaArrow.className = 'icard-cta-arrow';
+        ctaArrow.setAttribute('aria-hidden', 'true');
+        ctaArrow.textContent = '↗';
+        cta.appendChild(ctaArrow);
+      }
+      el.appendChild(cta);
+    }
+
+    // 平台卡片用底部小字代替右上角圆圈，避免两个箭头重复
+    if (isLink && !item.brand) {
       var arrow = document.createElement('span');
       arrow.className = 'icard-arrow';
       arrow.setAttribute('aria-hidden', 'true');

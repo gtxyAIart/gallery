@@ -3,7 +3,10 @@
    ------------------------------------------------------------
    contacts  联系方式，value 填号码，href 可留空（留空就只是文字）
    platforms 各平台账号，href 填主页链接，点击可跳转
-             note 可选，写一行小字说明（比如「动态壁纸」）
+             note  可选，写一行小字说明（比如「动态壁纸」）
+             brand 可选，卡片配色，四个值：
+                   wechat 绿 / douyin 紫 / bilibili 粉 / xiaohongshu 红
+                   不写就是默认的灰白卡片
    stats     底部数据条，value 是数字/价格，label 是说明
    ============================================================ */
 
@@ -23,11 +26,11 @@ const SITE = {
   ],
 
   platforms: [
-    { label: "公众号",  value: "攻藤新一AIart", href: "" },
-    { label: "抖音",    value: "待补充", href: "" },
-    { label: "B站 1号", value: "攻藤新一wallpaper", note: "动态壁纸", href: "https://b23.tv/UzzpZhb" },
-    { label: "B站 2号", value: "攻藤新一AIart",     note: "竖屏壁纸", href: "" },
-    { label: "小红书",  value: "27299521052", note: "动态壁纸", href: "" }
+    { label: "公众号",  value: "攻藤新一AIart", brand: "wechat",      href: "" },
+    { label: "抖音",    value: "待补充",        brand: "douyin",      href: "" },
+    { label: "B站 1号", value: "攻藤新一wallpaper", brand: "bilibili", note: "动态壁纸", href: "https://b23.tv/UzzpZhb" },
+    { label: "B站 2号", value: "攻藤新一AIart",     brand: "bilibili", note: "竖屏壁纸", href: "" },
+    { label: "小红书",  value: "27299521052",       brand: "xiaohongshu", note: "动态壁纸", href: "" }
   ],
 
   note: "付费图集包会持续更新，免费图固定不更新，还有定制 LoRA 代训练服务",

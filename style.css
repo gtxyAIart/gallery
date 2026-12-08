@@ -394,6 +394,81 @@ a.icard:hover .icard-arrow {
   transform: translate(2px, -2px);
 }
 
+/* ---------- 平台卡片：按品牌上色 ----------
+   brand 写在 data.js 的 platforms 里，对应下面四个类名。
+   用 color-mix 把品牌色混进卡片底色：
+   深色模式下是「深色渐变 + 品牌色辉光」，浅色模式下是淡淡的品牌色渐变。 */
+
+.icard--wechat      { --brand: #07c160; }  /* 公众号 · 绿 */
+.icard--douyin      { --brand: #8b5cf6; }  /* 抖音 · 紫 */
+.icard--bilibili    { --brand: #fb7299; }  /* B站 · 粉 */
+.icard--xiaohongshu { --brand: #ff2442; }  /* 小红书 · 红 */
+
+.icard-brand {
+  overflow: hidden;
+  border-color: color-mix(in srgb, var(--brand) 30%, var(--line));
+  background:
+    radial-gradient(130% 130% at 0% 0%,
+      color-mix(in srgb, var(--brand) 20%, transparent) 0%,
+      transparent 58%),
+    linear-gradient(158deg,
+      color-mix(in srgb, var(--brand) 13%, var(--surface)) 0%,
+      color-mix(in srgb, var(--brand) 4%, var(--surface)) 46%,
+      var(--surface) 100%);
+}
+
+[data-theme="dark"] .icard-brand {
+  border-color: color-mix(in srgb, var(--brand) 38%, var(--line));
+  background:
+    radial-gradient(130% 130% at 0% 0%,
+      color-mix(in srgb, var(--brand) 30%, transparent) 0%,
+      transparent 60%),
+    linear-gradient(158deg,
+      color-mix(in srgb, var(--brand) 17%, var(--surface)) 0%,
+      color-mix(in srgb, var(--brand) 5%, var(--surface)) 48%,
+      var(--surface) 100%);
+}
+
+/* 卡片上的小标题跟正文，用品牌色压一压，保证两种主题下都够清楚 */
+.icard-brand .icard-k {
+  font-weight: 500;
+  color: color-mix(in srgb, var(--brand) 72%, var(--text));
+}
+
+.icard-brand .icard-note {
+  background: color-mix(in srgb, var(--brand) 15%, var(--surface-2));
+  color: color-mix(in srgb, var(--brand) 68%, var(--text));
+}
+
+a.icard-brand:hover {
+  border-color: color-mix(in srgb, var(--brand) 58%, transparent);
+  box-shadow: 0 12px 30px color-mix(in srgb, var(--brand) 24%, transparent);
+}
+
+/* 卡片底部那行「点击跳转」 */
+.icard-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: auto;
+  padding-top: 5px;
+  font-size: 11.5px;
+  letter-spacing: 0.04em;
+  color: color-mix(in srgb, var(--brand) 68%, var(--text));
+  transition: color .18s;
+}
+
+.icard-cta-arrow {
+  font-size: 10px;
+  line-height: 1;
+  transition: transform .18s;
+}
+
+a.icard-brand:hover .icard-cta-arrow { transform: translate(2px, -2px); }
+
+/* 还没填链接的卡片，小字压暗，别让人误以为能点（但要看得清） */
+.icard-cta--off { color: var(--text-2); }
+
 .intro-note {
   margin: 40px 0 0;
   padding-top: 26px;

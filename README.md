@@ -122,11 +122,11 @@ const SITE = {
   ],
 
   platforms: [
-    { label: "公众号",  value: "攻藤新一AIart", href: "" },
-    { label: "抖音",    value: "待补充", href: "" },
-    { label: "B站 1号", value: "攻藤新一wallpaper", note: "动态壁纸", href: "https://b23.tv/UzzpZhb" },
-    { label: "B站 2号", value: "攻藤新一AIart",     note: "竖屏壁纸", href: "" },
-    { label: "小红书",  value: "27299521052",      note: "动态壁纸", href: "" }
+    { label: "公众号",  value: "攻藤新一AIart", brand: "wechat",      href: "" },
+    { label: "抖音",    value: "待补充",        brand: "douyin",      href: "" },
+    { label: "B站 1号", value: "攻藤新一wallpaper", brand: "bilibili", note: "动态壁纸", href: "https://b23.tv/UzzpZhb" },
+    { label: "B站 2号", value: "攻藤新一AIart",     brand: "bilibili", note: "竖屏壁纸", href: "" },
+    { label: "小红书",  value: "27299521052",       brand: "xiaohongshu", note: "动态壁纸", href: "" }
   ],
 
   note: "付费图集包会持续更新，免费图固定不更新，还有定制 LoRA 代训练服务",
@@ -142,7 +142,9 @@ const SITE = {
 
 要点：
 
-- `value` 是显示出来的文字，`href` 填了就变成可点链接（新标签打开，右上角出现圆形 ↗ 按钮），留空就是纯文字。
+- `value` 是显示出来的文字，`href` 填了就变成可点链接（新标签打开），留空就是纯文字。
+- `brand` 可选，决定卡片配色，四个值：`wechat` 绿、`douyin` 紫、`bilibili` 粉、`xiaohongshu` 红。不填就是默认灰白卡片。
+- 平台卡片底部会自动带一行小字：填了 `href` 显示「点击跳转 ↗」，没填显示灰色的「链接待补充」——填上链接就自动变，不用改样式。
 - `note` 可选：在卡片底部加一枚小圆角标签，用来区分同平台的不同账号（如「动态壁纸」「竖屏壁纸」）。
 - 联系方式加第四个，往 `contacts` 里再加一个 `{ ... }` 就行，布局自动排。
 - 平台账号桌面自动排一行（现在 5 个刚好一行），手机自动两列。
