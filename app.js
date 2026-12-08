@@ -239,7 +239,8 @@
     title.textContent = work.title || '未命名';
     body.appendChild(title);
 
-    var tags = (work.tags || []).slice(0, 2);
+    // 卡片上显示全部标签；标签多了会自动换行，不截断
+    var tags = work.tags || [];
     if (tags.length) {
       var tagWrap = document.createElement('div');
       tagWrap.className = 'card-tags';

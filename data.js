@@ -71,6 +71,20 @@ const SITE = {
 
 const WORKS = [
   {
+    id: "b-01",
+    title: "1号",
+    tags: ["原神", "莱欧斯利", "足控", "B系列"],
+    date: "2026-12-08",
+    tool: "ComfyUI",
+    size: "1080 × 1619",
+    hue: 42,
+    cover: "images/b-01-cover.webp",
+    gallery: ["images/b-01.webp"],
+    desc: [
+      "本图集包包含白袜，黑袜，黑丝，光脚四种。"
+    ]
+  },
+  {
     id: "neon-rain",
     title: "霓虹雨夜",
     tags: ["A系列足控图集包8元"],
