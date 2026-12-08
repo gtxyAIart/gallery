@@ -73,7 +73,7 @@ const WORKS = [
   {
     id: "neon-rain",
     title: "霓虹雨夜",
-    tags: ["足控图集包"],
+    tags: ["A系列足控图集包8元"],
     date: "2026-11-18",
     tool: "Midjourney v7",
     size: "2048 × 2048",
@@ -89,7 +89,7 @@ const WORKS = [
   {
     id: "empty-mountain",
     title: "空山新雨",
-    tags: ["足控图集包"],
+    tags: ["A系列足控图集包8元"],
     date: "2026-11-09",
     tool: "Stable Diffusion XL",
     size: "1536 × 2048",
@@ -105,7 +105,7 @@ const WORKS = [
   {
     id: "whale-in-stars",
     title: "鲸落于星",
-    tags: ["足控图集包"],
+    tags: ["B系列足控图集包8元"],
     date: "2026-10-30",
     tool: "Midjourney v7",
     size: "2048 × 2048",
@@ -121,7 +121,7 @@ const WORKS = [
   {
     id: "mechanical-heart",
     title: "机械之心",
-    tags: ["足控图集包"],
+    tags: ["B系列足控图集包8元"],
     date: "2026-10-21",
     tool: "Stable Diffusion XL",
     size: "2048 × 2048",
@@ -137,7 +137,7 @@ const WORKS = [
   {
     id: "sakura-tram",
     title: "樱花电车",
-    tags: ["足控图集包"],
+    tags: ["大图集包16元"],
     date: "2026-10-12",
     tool: "Midjourney v6.1",
     size: "1536 × 2048",
@@ -153,7 +153,7 @@ const WORKS = [
   {
     id: "half-sea",
     title: "一半的海",
-    tags: ["足控图集包"],
+    tags: ["大图集包16元"],
     date: "2026-10-03",
     tool: "Stable Diffusion XL",
     size: "2048 × 2048",
@@ -169,7 +169,7 @@ const WORKS = [
   {
     id: "tundra-postman",
     title: "苔原上的邮差",
-    tags: ["足控图集包"],
+    tags: ["小图集包6元"],
     date: "2026-09-25",
     tool: "Midjourney v7",
     size: "2048 × 1536",
@@ -185,7 +185,7 @@ const WORKS = [
   {
     id: "red-cliff-night",
     title: "赤壁夜航",
-    tags: ["足控图集包"],
+    tags: ["小图集包6元"],
     date: "2026-09-14",
     tool: "Stable Diffusion XL",
     size: "2048 × 1152",
