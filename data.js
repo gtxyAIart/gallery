@@ -1,7 +1,9 @@
 /* ============================================================
    站点信息 —— 开头界面的内容都在这里改
    ------------------------------------------------------------
-   contacts  联系方式，value 填号码，href 可留空（留空就只是文字）
+   contacts  联系方式，value 填号码
+             qr   填二维码图片路径，点卡片会弹窗显示（比如 images/qr/qq-1.png）
+             href 留空即可；填了 href 就变成普通链接，不会弹二维码
    platforms 各平台账号，href 填主页链接，点击可跳转
              note  可选，写一行小字说明（比如「动态壁纸」）
              brand 可选，卡片配色，四个值：
@@ -20,9 +22,9 @@ const SITE = {
   intro: "",
 
   contacts: [
-    { label: "QQ 1号", value: "3082745463",  href: "" },
-    { label: "QQ 2号", value: "3770117683",  href: "" },
-    { label: "微信",   value: "gtxyAIart2778", href: "" }
+    { label: "QQ 1号", value: "3082745463",  href: "", qr: "images/qr/qq-1.png" },
+    { label: "QQ 2号", value: "3770117683",  href: "", qr: "images/qr/qq-2.png" },
+    { label: "微信",   value: "gtxyAIart2778", href: "", qr: "images/qr/wechat.png" }
   ],
 
   platforms: [

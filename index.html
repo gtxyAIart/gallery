@@ -120,6 +120,19 @@
   <p class="lb-caption" id="lbCaption"></p>
 </dialog>
 
+<!-- 二维码弹窗（QQ / 微信），点联系方式卡片打开 -->
+<dialog id="qrDialog" class="qr-dialog" aria-labelledby="qrCaption">
+  <div class="qr-inner">
+    <button class="qr-close" id="qrClose" type="button" aria-label="关闭二维码">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+        <path d="M6 6l12 12M18 6L6 18"></path>
+      </svg>
+    </button>
+    <img id="qrImg" alt="">
+    <p class="qr-caption" id="qrCaption"></p>
+  </div>
+</dialog>
+
 <script src="data.js"></script>
 <!-- 下面这个文件由 tools/optimize.py 自动生成，没有它页面也能正常工作（只是用原图） -->
 <script src="images.manifest.js"></script>

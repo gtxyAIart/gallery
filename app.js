@@ -32,6 +32,11 @@
   var lbCaption = document.getElementById('lbCaption');
   var lbClose = document.getElementById('lbClose');
 
+  var qrDialog = document.getElementById('qrDialog');
+  var qrImg = document.getElementById('qrImg');
+  var qrCaption = document.getElementById('qrCaption');
+  var qrClose = document.getElementById('qrClose');
+
   /* ---------- 图标 ---------- */
   var ICON_FRAME =
     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" ' +
@@ -279,7 +284,8 @@
 
   function introCard(item, big) {
     var isLink = !!item.href;
-    var el = document.createElement(isLink ? 'a' : 'div');
+    var isQr = !isLink && !!item.qr;
+    var el = document.createElement(isLink ? 'a' : (isQr ? 'button' : 'div'));
     el.className = 'icard' + (big ? ' icard-lg' : '') +
       (item.brand ? ' icard-brand icard--' + item.brand : '');
     if (isLink) {
@@ -288,6 +294,11 @@
       el.rel = 'noopener noreferrer';
       el.setAttribute('aria-label',
         (item.label || '') + ' ' + (item.value || '') + '（新窗口打开）');
+    } else if (isQr) {
+      el.type = 'button';
+      el.setAttribute('aria-label',
+        (item.label || '') + ' ' + (item.value || '') + '，查看二维码');
+      el.addEventListener('click', function () { openQr(item); });
     }
 
     var k = document.createElement('span');
@@ -308,12 +319,16 @@
       el.appendChild(note);
     }
 
-    // 平台卡片底部统一加一行小字：能点的写「点击跳转」，还没填链接的说明一下
-    if (item.brand) {
+    // 卡片底部统一加一行小字：能点的写清楚点下去会发生什么
+    if (item.brand || isQr) {
+      var canClick = isLink || isQr;
       var cta = document.createElement('span');
-      cta.className = 'icard-cta' + (isLink ? '' : ' icard-cta--off');
-      cta.appendChild(document.createTextNode(isLink ? '点击跳转' : '链接待补充'));
-      if (isLink) {
+      cta.className = 'icard-cta' +
+        (canClick ? '' : ' icard-cta--off') +
+        (item.brand ? '' : ' icard-cta--qr');
+      cta.appendChild(document.createTextNode(
+        isQr ? '点击看二维码' : (isLink ? '点击跳转' : '链接待补充')));
+      if (canClick) {
         var ctaArrow = document.createElement('span');
         ctaArrow.className = 'icard-cta-arrow';
         ctaArrow.setAttribute('aria-hidden', 'true');
@@ -677,6 +692,40 @@
   lightbox.addEventListener('close', function () {
     lbImg.removeAttribute('src');
   });
+
+  /* ============================================================
+     二维码弹窗（QQ / 微信）
+     点联系方式卡片时打开，图片路径来自 data.js 的 qr 字段
+     ============================================================ */
+
+  function openQr(item) {
+    // 太老的浏览器不支持 dialog，就直接新标签打开图片
+    if (!qrDialog || typeof qrDialog.showModal !== 'function') {
+      window.open(item.qr, '_blank', 'noopener');
+      return;
+    }
+    qrImg.src = item.qr;
+    qrImg.alt = (item.label || '') + ' 二维码';
+    qrCaption.textContent = (item.label || '') + ' · ' + (item.value || '') + '，扫一扫添加';
+    qrDialog.showModal();
+  }
+
+  if (qrDialog) {
+    qrClose.addEventListener('click', function () { qrDialog.close(); });
+
+    // 点遮罩关闭（内容区有自己的背景，点不到 dialog 本身）
+    qrDialog.addEventListener('click', function (e) {
+      if (e.target === qrDialog) qrDialog.close();
+    });
+
+    qrDialog.addEventListener('close', function () {
+      qrImg.removeAttribute('src');
+    });
+
+    qrImg.addEventListener('error', function () {
+      qrCaption.textContent = '二维码图片没找到，检查 images/qr/ 里的文件名';
+    });
+  }
 
   /* ============================================================
      路由
