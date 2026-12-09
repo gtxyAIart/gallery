@@ -304,7 +304,18 @@
 
     var k = document.createElement('span');
     k.className = 'icard-k';
-    k.textContent = item.label || '';
+    // 标题里如果有中文括号，括号部分压暗一档，别跟主标题抢
+    var labelText = item.label || '';
+    var pCut = labelText.indexOf('（');
+    if (pCut > 0) {
+      k.appendChild(document.createTextNode(labelText.slice(0, pCut)));
+      var kSub = document.createElement('span');
+      kSub.className = 'icard-k-sub';
+      kSub.textContent = labelText.slice(pCut);
+      k.appendChild(kSub);
+    } else {
+      k.textContent = labelText;
+    }
 
     var v = document.createElement('span');
     v.className = 'icard-v';

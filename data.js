@@ -40,9 +40,9 @@ const SITE = {
      label 是群名，value 是价格，brand 固定写 "gold"
      cta 是卡片底部那行小字，不写就显示「链接待补充」 */
   membership: [
-    { label: "竖屏壁纸会员群", value: "24.9¥", brand: "gold", cta: "联系上方 QQ / 微信入群" },
-    { label: "横屏壁纸会员群", value: "16.9¥", brand: "gold", cta: "联系上方 QQ / 微信入群" },
-    { label: "动态壁纸会员群", value: "16.9¥", brand: "gold", cta: "联系上方 QQ / 微信入群" }
+    { label: "竖屏壁纸会员群（Q群夸克网盘）", value: "24.9¥", brand: "gold", cta: "联系上方QQ/微信加入会员" },
+    { label: "横屏壁纸会员群（Q群夸克网盘）", value: "16.9¥", brand: "gold", cta: "联系上方QQ/微信加入会员" },
+    { label: "动态壁纸会员群（Q群夸克网盘）", value: "16.9¥", brand: "gold", cta: "联系上方QQ/微信加入会员" }
   ],
 
   /* 会员说明：显示在会员卡片正下方，每一项是一段 */
