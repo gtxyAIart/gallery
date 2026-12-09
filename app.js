@@ -80,16 +80,6 @@
   });
 
   /* ============================================================
-     工具
-     ============================================================ */
-
-  function fmtDate(v) {
-    if (!v) return '';
-    var m = String(v).match(/^(\d{4})-(\d{2})-(\d{2})$/);
-    return m ? m[1] + '.' + m[2] + '.' + m[3] : String(v);
-  }
-
-  /* ============================================================
      图片：清单 / 尺寸 / 失败兜底
      ------------------------------------------------------------
      images.manifest.js 由 tools/optimize.py 生成，记录每张图的 WebP
@@ -252,16 +242,6 @@
       });
       body.appendChild(tagWrap);
     }
-
-    var foot = document.createElement('div');
-    foot.className = 'card-foot';
-    var d = document.createElement('span');
-    d.textContent = fmtDate(work.date);
-    var t = document.createElement('span');
-    t.textContent = work.tool || '';
-    foot.appendChild(d);
-    foot.appendChild(t);
-    body.appendChild(foot);
 
     card.appendChild(body);
     return card;
@@ -642,16 +622,6 @@
     title.textContent = work.title || '未命名';
     detailEl.appendChild(title);
 
-    var meta = document.createElement('div');
-    meta.className = 'detail-meta';
-    [fmtDate(work.date), work.tool, work.size].forEach(function (v) {
-      if (!v) return;
-      var s = document.createElement('span');
-      s.textContent = v;
-      meta.appendChild(s);
-    });
-    if (meta.childNodes.length) detailEl.appendChild(meta);
-
     if ((work.tags || []).length) {
       var tagWrap = document.createElement('div');
       tagWrap.className = 'detail-tags';
@@ -664,14 +634,13 @@
       detailEl.appendChild(tagWrap);
     }
 
-    // AI 生成标识（显式）：详情页顶部说明，同时说明所用工具
+    // AI 生成标识（显式）：固定文案，不带工具名，所有作品统一这一句
     if (isAI(work)) {
       var note = document.createElement('p');
       note.className = 'ai-note';
       note.innerHTML = ICON_AI;
       var noteText = document.createElement('span');
-      noteText.textContent =
-        '本作品由生成式人工智能（' + (work.tool || 'AI 绘画工具') + '）生成，非手绘原作。';
+      noteText.textContent = '本作品由AI生成，非手绘原作。';
       note.appendChild(noteText);
       detailEl.appendChild(note);
     }
