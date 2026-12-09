@@ -578,6 +578,38 @@ button.icard:hover .icard-cta-arrow { transform: translate(2px, -2px); }
 .qr-close:hover { background: rgba(0, 0, 0, 0.8); transform: scale(1.06); }
 .qr-close svg { width: 16px; height: 16px; }
 
+/* ---------- 会员说明 ---------- */
+
+.member-terms {
+  --brand: #c9971f;
+  margin-top: 14px;
+  padding: 16px 18px;
+  border: 1px solid color-mix(in srgb, var(--brand) 22%, var(--line));
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--brand) 5%, var(--surface));
+}
+
+[data-theme="dark"] .member-terms {
+  --brand: #e0b23f;
+  border-color: color-mix(in srgb, var(--brand) 26%, var(--line));
+  background: color-mix(in srgb, var(--brand) 6%, var(--surface));
+}
+
+.member-terms p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.78;
+  color: var(--text-2);
+}
+
+.member-terms p + p { margin-top: 9px; }
+
+/* 第一句是核心规则，压深一点 */
+.member-terms p:first-child {
+  color: var(--text);
+  font-weight: 500;
+}
+
 .intro-note {
   margin: 40px 0 0;
   padding-top: 26px;

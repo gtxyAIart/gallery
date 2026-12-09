@@ -418,6 +418,18 @@
       }), 'wide'));
     }
 
+    // 会员说明：紧跟在金色卡片下面，一段一条
+    if ((SITE.membershipNote || []).length) {
+      var terms = document.createElement('div');
+      terms.className = 'member-terms';
+      SITE.membershipNote.forEach(function (text) {
+        var p = document.createElement('p');
+        p.textContent = text;
+        terms.appendChild(p);
+      });
+      el.appendChild(terms);
+    }
+
     if (SITE.note) {
       var note = document.createElement('p');
       note.className = 'intro-note';
