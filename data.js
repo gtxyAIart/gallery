@@ -119,5 +119,41 @@ const WORKS = [
     desc: [
       "本图集包包含白袜，黑袜，黑丝，光脚四种。"
     ]
+  },
+  {
+    id: "b-02",
+    title: "B系列足控图集包2号",
+    tags: ["原神", "法尔伽", "足控", "B系列"],
+    date: "2026-12-09",
+    tool: "ComfyUI",
+    size: "1080 × 1619",
+    hue: 42,
+    cover: "images/b-02-cover.webp",
+    gallery: [],
+    desc: []
+  },
+  {
+    id: "b-03",
+    title: "B系列足控图集包3号",
+    tags: ["原神", "菲林斯", "足控", "B系列"],
+    date: "2026-12-09",
+    tool: "ComfyUI",
+    size: "1080 × 1619",
+    hue: 42,
+    cover: "images/b-03-cover.webp",
+    gallery: [],
+    desc: []
+  },
+  {
+    id: "b-04",
+    title: "B系列足控图集包4号",
+    tags: ["原神", "达达利亚", "足控", "B系列"],
+    date: "2026-12-09",
+    tool: "ComfyUI",
+    size: "1080 × 1619",
+    hue: 42,
+    cover: "images/b-04-cover.webp",
+    gallery: [],
+    desc: []
   }
 ];
