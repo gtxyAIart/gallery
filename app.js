@@ -474,18 +474,34 @@
     }
   }
 
+  /* 筛选栏要显示的标签。
+     SITE.filters 有就用它（顺序、文案完全按配置来）；
+     没配就退回「从所有作品里自动收集」，保持旧行为。
+     配置项可以是字符串，也可以是 { label, tag }：
+     label 是按钮上显示的字，tag 是它去匹配作品 tags 用的值。 */
+  function filterDefs() {
+    var list = (typeof SITE !== 'undefined' && SITE && SITE.filters) || null;
+    if (list && list.length) {
+      return list.map(function (f) {
+        if (typeof f === 'string') return { label: f, tag: f };
+        return { label: f.label || f.tag, tag: f.tag || f.label };
+      });
+    }
+    return allTags().map(function (t) { return { label: t, tag: t }; });
+  }
+
   function renderFilters() {
     filtersEl.innerHTML = '';
-    var tags = ['全部'].concat(allTags());
-    tags.forEach(function (t) {
+    var defs = [{ label: '全部', tag: '全部' }].concat(filterDefs());
+    defs.forEach(function (d) {
       var btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'chip';
-      btn.textContent = t;
-      btn.setAttribute('aria-pressed', state.tag === t ? 'true' : 'false');
+      btn.textContent = d.label;
+      btn.setAttribute('aria-pressed', state.tag === d.tag ? 'true' : 'false');
       btn.addEventListener('click', function () {
-        if (state.tag === t) return;
-        state.tag = t;
+        if (state.tag === d.tag) return;
+        state.tag = d.tag;
         renderFilters();
         renderGrid();
       });
