@@ -191,27 +191,26 @@ const SITE = {
 
 **验证方式**：直接打开那个网址，能看到作品列表就成了。
 
-### 裸域名跳转（已部署好，无需操作）
+### 线上地址（已部署，无需操作）
 
-现在两个地址都能用：
-
-| 地址 | 行为 |
+| 地址 | 说明 |
 |---|---|
-| `https://gtxyaiart.github.io/` | 自动跳到 `/gallery/`，带 `#/work/xxx` 也一起带过去 |
-| `https://gtxyaiart.github.io/gallery/` | 直接进画廊 |
+| `https://gtxyaiart.github.io/` | **主地址**，仓库 `gtxyAIart/gtxyAIart.github.io`，根路径直出画廊 |
+| `https://gtxyaiart.github.io/gallery/` | 同一份内容的镜像，仓库 `gtxyAIart/gallery` |
 
-原理：GitHub Pages 的项目站只能跑在 `/<仓库名>/` 子路径下，`/` 根路径归"用户主页仓库"所有。
-所以另外建了一个仓库 `gtxyAIart.github.io`，里面只放一个跳转页。它在本机的路径是：
+两个仓库都从本目录推送，`origin` 配了两个 push 地址，所以一次 `git push` 会同时更新两边：
 
+```bash
+git add -A
+git commit -m "content: 新增作品"
+git push
 ```
-C:/Users/dingjiahao/WorkBuddy/gtxyAIart.github.io/
-```
 
-这个目录不属于本项目，是独立的 git 仓库。本项目里的 `root-redirect/index.html` 是它的源文件副本，
-改完记得同步过去再推一次。
+原理：GitHub Pages 的项目站只能跑在 `/<仓库名>/` 子路径下，`/` 根路径归"用户主页仓库"所有，
+也就是必须有一个名为 `<用户名>.github.io` 的仓库。这里用的是 `gtxyAIart.github.io`。
 
-以后画廊路径变了（比如改仓库名），要改两处：`root-redirect/index.html` 里的
-`location.replace(...)` 那一行，和 `<meta http-equiv="refresh">` 那一行。
+早先根域名放的是一个自动跳转到 `/gallery/` 的过渡页，现在画廊已经搬到根路径，
+`root-redirect/` 这个目录不再使用（留着不影响，想删可以删）。
 
 **常见失败原因**：
 - 首页 404 → 文件名不是 `index.html`，或者文件放在了子文件夹里
