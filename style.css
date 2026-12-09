@@ -1245,7 +1245,8 @@ button.icard:hover .icard-cta-arrow { transform: translate(2px, -2px); }
 .footer {
   max-width: var(--maxw);
   margin: 0 auto;
-  padding: 26px 20px 44px;
+  /* 底部多留一段：右下角有固定的购物车按钮，别让它压住最后一行字 */
+  padding: 26px 20px 92px;
   border-top: 0.5px solid var(--line);
   color: var(--text-3);
   font-size: 12.5px;
@@ -1314,6 +1315,398 @@ button.icard:hover .icard-cta-arrow { transform: translate(2px, -2px); }
   text-align: center;
 }
 
+/* ---------------- 购物车 ---------------- */
+
+/* 卡片：整卡铺一个链接，加号按钮浮在右上角，互不干扰 */
+.card { position: relative; }
+
+.card-link {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  text-decoration: none;
+  color: inherit;
+}
+
+.cart-add {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 3;
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  cursor: pointer;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  transition: background-color 0.18s ease, transform 0.18s ease;
+}
+.cart-add svg { width: 16px; height: 16px; }
+.cart-add:hover { background: var(--accent); transform: scale(1.08); }
+.cart-add.is-in { background: var(--accent); }
+.cart-add.is-in:hover { background: var(--text); }
+
+/* 悬浮购物车按钮 */
+.cart-fab {
+  position: fixed;
+  right: 20px;
+  bottom: 22px;
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 50px;
+  padding: 0 18px 0 15px;
+  border: 0.5px solid transparent;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 10px 26px color-mix(in srgb, var(--accent) 34%, transparent);
+  transition: transform 0.18s ease, box-shadow 0.18s ease,
+    background-color 0.18s ease, color 0.18s ease;
+}
+.cart-fab:hover { transform: translateY(-2px); }
+.cart-fab svg { width: 20px; height: 20px; flex: none; }
+
+.cart-fab-count {
+  min-width: 19px;
+  height: 19px;
+  display: grid;
+  place-items: center;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--accent);
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.cart-fab-total {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+/* 空车时收起橙色，别抢眼；有东西才亮起来 */
+.cart-fab.is-empty {
+  background: var(--surface);
+  border-color: var(--line-strong);
+  color: var(--text-2);
+  box-shadow: var(--shadow-md);
+}
+.cart-fab.is-empty .cart-fab-total { color: var(--text-3); font-weight: 500; }
+
+/* 抽屉 */
+.cart-dialog {
+  width: 100%;
+  max-width: min(94vw, 460px);
+  max-height: 88dvh;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+}
+.cart-dialog::backdrop {
+  background: rgba(8, 8, 6, 0.62);
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+}
+
+.cart-panel {
+  display: flex;
+  flex-direction: column;
+  max-height: 88dvh;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--surface);
+  box-shadow: 0 26px 70px rgba(0, 0, 0, 0.42);
+  overflow: hidden;
+}
+
+.cart-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 15px 18px 12px;
+  border-bottom: 0.5px solid var(--line);
+}
+.cart-head h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.cart-close {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--surface-2);
+  color: var(--text-2);
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+.cart-close:hover { background: var(--text); color: var(--bg); }
+.cart-close svg { width: 15px; height: 15px; }
+
+/* 抽屉打开时焦点给面板本身，键盘用户才需要看到环 */
+.cart-panel:focus { outline: none; }
+.cart-close:focus { outline: none; }
+.cart-close:focus-visible,
+.cart-btn:focus-visible,
+.cart-del:focus-visible,
+.cart-add:focus-visible,
+.cart-fab:focus-visible,
+.buy-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.cart-list {
+  flex: 1;
+  min-height: 0;
+  margin: 0;
+  padding: 4px 10px;
+  list-style: none;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.cart-item {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 9px 8px;
+  border-bottom: 0.5px solid var(--line);
+}
+.cart-item:last-child { border-bottom: 0; }
+
+.cart-thumb { flex: none; }
+.cart-thumb-box {
+  position: relative;
+  width: 52px;
+  height: 52px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: hsl(var(--hue, 220) var(--ph-s) var(--ph-l));
+}
+.cart-thumb-box img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.cart-thumb-box .ph {
+  position: absolute;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  color: hsl(var(--hue, 220) var(--ph-ink-s) var(--ph-ink-l));
+}
+.cart-thumb-box .ph svg { display: none; }
+.cart-thumb-box .ph span { font-size: 10px; letter-spacing: 0.06em; }
+.cart-thumb-box.is-placeholder .ph { display: flex; }
+.cart-thumb-box.is-placeholder img { visibility: hidden; }
+
+.cart-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.cart-name {
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--text);
+  text-decoration: none;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.cart-name:hover { color: var(--accent); }
+
+.cart-meta {
+  font-size: 11.5px;
+  color: var(--text-3);
+}
+
+.cart-price {
+  flex: none;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.cart-del {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-3);
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+.cart-del:hover { background: var(--surface-2); color: var(--danger); }
+.cart-del svg { width: 13px; height: 13px; }
+
+.cart-none {
+  padding: 46px 22px 54px;
+  text-align: center;
+}
+.cart-none p {
+  margin: 0 0 6px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-2);
+}
+.cart-none span {
+  font-size: 12.5px;
+  color: var(--text-3);
+}
+
+.cart-foot {
+  padding: 13px 18px 16px;
+  border-top: 0.5px solid var(--line);
+  background: var(--surface);
+}
+
+.cart-note {
+  margin: 0 0 11px;
+  font-size: 11.5px;
+  line-height: 1.62;
+  color: var(--text-3);
+}
+
+.cart-sum {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.cart-sum-k {
+  font-size: 13px;
+  color: var(--text-2);
+}
+.cart-sum-k b { color: var(--text); font-weight: 600; }
+.cart-sum-v {
+  font-size: 25px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.cart-actions {
+  display: flex;
+  gap: 9px;
+}
+.cart-btn {
+  height: 40px;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 13.5px;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+.cart-btn--ghost {
+  flex: 0 0 auto;
+  padding: 0 15px;
+  border: 0.5px solid var(--line-strong);
+  background: transparent;
+  color: var(--text-2);
+}
+.cart-btn--ghost:hover,
+.cart-btn--ghost.is-armed {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+.cart-btn--solid {
+  flex: 1;
+  border: 0;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 500;
+}
+.cart-btn--solid:hover { filter: brightness(1.06); }
+.cart-btn--solid.is-done { background: var(--text); }
+
+/* 详情页的单价 + 加购 */
+.buy-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0 0 9px;
+}
+
+.buy-price {
+  font-size: 27px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+.buy-price--tbd {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-3);
+}
+
+.buy-btn {
+  height: 40px;
+  padding: 0 20px;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+.buy-btn:hover { filter: brightness(1.06); }
+.buy-btn.is-in {
+  background: transparent;
+  color: var(--accent);
+}
+
+.buy-hint {
+  margin: 0 0 24px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--text-3);
+}
+
 /* ---------------- 移动端微调 ---------------- */
 
 @media (max-width: 560px) {
@@ -1343,6 +1736,29 @@ button.icard:hover .icard-cta-arrow { transform: translate(2px, -2px); }
   .detail-desc p { font-size: 14.5px; }
   .pager { flex-direction: column; }
   .pager a.next { text-align: left; }
+
+  /* 购物车：窄屏只留图标 + 件数 + 总价，抽屉贴底弹出 */
+  .cart-fab {
+    right: 14px;
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    height: 46px;
+    padding: 0 15px 0 13px;
+    font-size: 13.5px;
+  }
+  .cart-fab-label { display: none; }
+  .cart-dialog {
+    max-width: 100vw;
+    width: 100%;
+    max-height: 86dvh;
+    margin: auto auto 0;
+  }
+  .cart-panel {
+    max-height: 86dvh;
+    border-radius: 18px 18px 0 0;
+  }
+  .cart-item { padding: 9px 4px; }
+  .buy-row { gap: 12px; }
+  .buy-price { font-size: 24px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

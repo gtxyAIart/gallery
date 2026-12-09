@@ -127,6 +127,50 @@
   <p class="footer-ai">本站全部作品由生成式人工智能 AI 创作，所有作品均为原创，未经允许禁止搬运、盗用、商用。</p>
 </footer>
 
+<!-- 购物车：右下角悬浮按钮，点开是清单抽屉（只算价，不能付款） -->
+<button class="cart-fab" id="cartFab" type="button" aria-haspopup="dialog" aria-controls="cartDialog">
+  <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 4h2.2l2.2 10.4a1.6 1.6 0 0 0 1.6 1.3h7.8a1.6 1.6 0 0 0 1.6-1.2L20 7.2H6"></path>
+    <circle cx="9.4" cy="19.4" r="1.4"></circle>
+    <circle cx="17.4" cy="19.4" r="1.4"></circle>
+  </svg>
+  <span class="cart-fab-label">购物车</span>
+  <span class="cart-fab-count" id="cartCount" hidden>0</span>
+  <span class="cart-fab-total" id="cartTotal">¥0</span>
+</button>
+
+<dialog class="cart-dialog" id="cartDialog" aria-labelledby="cartTitle">
+  <div class="cart-panel" tabindex="-1">
+    <header class="cart-head">
+      <h2 id="cartTitle">购物车</h2>
+      <button class="cart-close" id="cartClose" type="button" aria-label="关闭购物车">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <path d="M6 6l12 12M18 6L6 18"></path>
+        </svg>
+      </button>
+    </header>
+
+    <div class="cart-list" id="cartList"></div>
+
+    <div class="cart-none" id="cartNone" hidden>
+      <p>购物车还是空的</p>
+      <span>在作品卡片右上角点「+」就能加进来</span>
+    </div>
+
+    <footer class="cart-foot" id="cartFoot" hidden>
+      <p class="cart-note" id="cartNote"></p>
+      <div class="cart-sum">
+        <span class="cart-sum-k">合计 <b id="cartSumCount">0</b> 件</span>
+        <strong class="cart-sum-v" id="cartSumTotal">¥0</strong>
+      </div>
+      <div class="cart-actions">
+        <button class="cart-btn cart-btn--ghost" id="cartClear" type="button">清空</button>
+        <button class="cart-btn cart-btn--solid" id="cartCopy" type="button">复制清单发给我</button>
+      </div>
+    </footer>
+  </div>
+</dialog>
+
 <!-- 看图放大 -->
 <dialog id="lightbox" class="lightbox">
   <button class="lb-close" id="lbClose" type="button" aria-label="关闭大图">

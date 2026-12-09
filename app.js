@@ -38,6 +38,20 @@
   var qrCaption = document.getElementById('qrCaption');
   var qrClose = document.getElementById('qrClose');
 
+  var cartFab = document.getElementById('cartFab');
+  var cartCountEl = document.getElementById('cartCount');
+  var cartTotalEl = document.getElementById('cartTotal');
+  var cartDialog = document.getElementById('cartDialog');
+  var cartClose = document.getElementById('cartClose');
+  var cartListEl = document.getElementById('cartList');
+  var cartNoneEl = document.getElementById('cartNone');
+  var cartFootEl = document.getElementById('cartFoot');
+  var cartNoteEl = document.getElementById('cartNote');
+  var cartSumCountEl = document.getElementById('cartSumCount');
+  var cartSumTotalEl = document.getElementById('cartSumTotal');
+  var cartClearBtn = document.getElementById('cartClear');
+  var cartCopyBtn = document.getElementById('cartCopy');
+
   /* ---------- 图标 ---------- */
   var ICON_FRAME =
     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" ' +
@@ -51,6 +65,15 @@
     'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
     '<path d="M11 3.5l1.6 4.2 4.2 1.6-4.2 1.6L11 15.1l-1.6-4.2L5.2 9.3l4.2-1.6z"/>' +
     '<path d="M18 15.2l.75 2.05L20.8 18l-2.05.75L18 20.8l-.75-2.05L15.2 18l2.05-.75z"/></svg>';
+
+  var ICON_PLUS =
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" ' +
+    'stroke-linecap="round" aria-hidden="true"><path d="M12 5.5v13M5.5 12h13"/></svg>';
+
+  var ICON_CHECK =
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" ' +
+    'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+    '<path d="M5 12.6l4.3 4.3L19 7.2"/></svg>';
 
   /* ---------- 状态 ---------- */
   var state = { query: '', tag: '全部' };
@@ -191,6 +214,323 @@
   }
 
   /* ============================================================
+     购物车
+     ------------------------------------------------------------
+     纯前端，只记作品 id：价格按 data.js 里 SITE.prices 现算，
+     刷新后靠 localStorage 记住。没有任何下单 / 付款流程。
+     ============================================================ */
+
+  var CART_KEY = 'huashi-cart';
+  var PRICES = (typeof SITE !== 'undefined' && SITE && SITE.prices) ? SITE.prices : {};
+
+  function workById(id) {
+    for (var i = 0; i < LIST.length; i++) {
+      if (LIST[i].id === id) return LIST[i];
+    }
+    return null;
+  }
+
+  // 作品的单价：先看 tags 里有没有哪个系列在 prices 里挂了价，没有就返回 null
+  function workPrice(work) {
+    if (!work) return null;
+    if (typeof work.price === 'number') return work.price;
+    var tags = work.tags || [];
+    for (var i = 0; i < tags.length; i++) {
+      if (typeof PRICES[tags[i]] === 'number') return PRICES[tags[i]];
+    }
+    return null;
+  }
+
+  function workSeries(work) {
+    var tags = (work && work.tags) || [];
+    for (var i = 0; i < tags.length; i++) {
+      if (typeof PRICES[tags[i]] === 'number') return tags[i];
+    }
+    return '';
+  }
+
+  function priceText(p) {
+    return typeof p === 'number' ? '¥' + p : '价格待定';
+  }
+
+  var cart = (function () {
+    try {
+      var raw = JSON.parse(localStorage.getItem(CART_KEY) || '[]');
+      if (!Array.isArray(raw)) return [];
+      var out = [];
+      raw.forEach(function (id) {
+        if (typeof id === 'string' && workById(id) && out.indexOf(id) === -1) out.push(id);
+      });
+      return out;
+    } catch (e) {
+      return [];
+    }
+  })();
+
+  function saveCart() {
+    try { localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch (e) {}
+  }
+
+  function inCart(id) { return cart.indexOf(id) !== -1; }
+
+  function cartTotal() {
+    var sum = 0;
+    cart.forEach(function (id) {
+      var p = workPrice(workById(id));
+      if (typeof p === 'number') sum += p;
+    });
+    return sum;
+  }
+
+  function addCart(id) {
+    if (!id || inCart(id)) return;
+    cart.push(id);
+    saveCart();
+    updateCart();
+  }
+
+  function removeCart(id) {
+    var i = cart.indexOf(id);
+    if (i === -1) return;
+    cart.splice(i, 1);
+    saveCart();
+    updateCart();
+  }
+
+  // 卡片上的圆形「+」和详情页的文字按钮都带这个类，状态在同一个地方同步
+  function syncCartButtons() {
+    var btns = document.querySelectorAll('.js-cart-toggle');
+    Array.prototype.forEach.call(btns, function (btn) {
+      var on = inCart(btn.getAttribute('data-cart-id'));
+      btn.classList.toggle('is-in', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      if (btn.getAttribute('data-variant') === 'text') {
+        btn.textContent = on ? '已加入 · 点此移除' : '加入购物车';
+      } else {
+        btn.innerHTML = on ? ICON_CHECK : ICON_PLUS;
+      }
+    });
+  }
+
+  function cartItemNode(work) {
+    var price = workPrice(work);
+    var series = workSeries(work);
+
+    var li = document.createElement('li');
+    li.className = 'cart-item';
+
+    var href = '#/work/' + encodeURIComponent(work.id);
+
+    var link = document.createElement('a');
+    link.className = 'cart-thumb';
+    link.href = href;
+    link.tabIndex = -1;
+    link.setAttribute('aria-hidden', 'true');
+
+    var box = document.createElement('div');
+    box.className = 'cart-thumb-box';
+    box.style.setProperty('--hue', String(work.hue == null ? 220 : work.hue));
+    box.appendChild(makeImage(work.cover, 'thumb', {
+      alt: '', box: box, work: work, sizes: '80px'
+    }));
+    box.appendChild(placeholderNode('图'));
+    link.appendChild(box);
+
+    var info = document.createElement('div');
+    info.className = 'cart-info';
+
+    var name = document.createElement('a');
+    name.className = 'cart-name';
+    name.href = href;
+    name.textContent = work.title || '未命名';
+
+    var meta = document.createElement('span');
+    meta.className = 'cart-meta';
+    meta.textContent = series || '未归系列';
+
+    info.appendChild(name);
+    info.appendChild(meta);
+
+    var amount = document.createElement('span');
+    amount.className = 'cart-price';
+    amount.textContent = priceText(price);
+
+    var del = document.createElement('button');
+    del.type = 'button';
+    del.className = 'cart-del';
+    del.setAttribute('data-cart-id', work.id);
+    del.setAttribute('aria-label', '把「' + (work.title || '这件作品') + '」移出购物车');
+    del.innerHTML =
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" ' +
+      'stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+
+    li.appendChild(link);
+    li.appendChild(info);
+    li.appendChild(amount);
+    li.appendChild(del);
+    return li;
+  }
+
+  function renderCartList() {
+    if (!cartListEl) return;
+    cartListEl.innerHTML = '';
+    cart.forEach(function (id) {
+      var w = workById(id);
+      if (w) cartListEl.appendChild(cartItemNode(w));
+    });
+  }
+
+  function updateCart() {
+    var n = cart.length;
+    var total = cartTotal();
+
+    if (cartCountEl) {
+      cartCountEl.textContent = String(n);
+      cartCountEl.hidden = n === 0;
+    }
+    if (cartTotalEl) cartTotalEl.textContent = '¥' + total;
+    if (cartFab) cartFab.classList.toggle('is-empty', n === 0);
+
+    if (cartSumCountEl) cartSumCountEl.textContent = String(n);
+    if (cartSumTotalEl) cartSumTotalEl.textContent = '¥' + total;
+    if (cartFootEl) cartFootEl.hidden = n === 0;
+    if (cartNoneEl) cartNoneEl.hidden = n !== 0;
+
+    renderCartList();
+    syncCartButtons();
+  }
+
+  function openCart() {
+    updateCart();
+    if (!cartDialog) return;
+    if (typeof cartDialog.showModal === 'function') cartDialog.showModal();
+    else cartDialog.setAttribute('open', '');
+    // 焦点落在面板本身，别默认跳到关闭按钮（会顶出一个焦点框）
+    var panel = cartDialog.querySelector('.cart-panel');
+    if (panel && typeof panel.focus === 'function') panel.focus();
+  }
+
+  function closeCart() {
+    if (!cartDialog) return;
+    if (typeof cartDialog.close === 'function') cartDialog.close();
+    else cartDialog.removeAttribute('open');
+  }
+
+  function cartText() {
+    var lines = ['攻藤新一 AIart · 购物车清单', ''];
+    cart.forEach(function (id, i) {
+      var w = workById(id);
+      if (!w) return;
+      lines.push((i + 1) + '. ' + (w.title || '未命名') + '　' + priceText(workPrice(w)));
+    });
+    lines.push('');
+    lines.push('合计 ' + cart.length + ' 件：¥' + cartTotal());
+    lines.push('（本站不能在线付款，加微信 / QQ 联系我购买）');
+    return lines.join('\n');
+  }
+
+  function copyText(text, done) {
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      done();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else {
+      fallback();
+    }
+  }
+
+  // 所有「加购 / 取消」按钮走同一个委托，卡片重渲染也不用重新绑定
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest ? e.target.closest('.js-cart-toggle') : null;
+    if (!btn) return;
+    e.preventDefault();
+    e.stopPropagation();
+    var id = btn.getAttribute('data-cart-id');
+    if (inCart(id)) removeCart(id);
+    else addCart(id);
+  });
+
+  // 抽屉里每条自带的移除按钮
+  if (cartListEl) {
+    cartListEl.addEventListener('click', function (e) {
+      var del = e.target.closest ? e.target.closest('.cart-del') : null;
+      if (!del) return;
+      removeCart(del.getAttribute('data-cart-id'));
+    });
+
+    // 点标题 / 缩略图去详情页，顺手把抽屉关掉
+    cartListEl.addEventListener('click', function (e) {
+      var go = e.target.closest ? e.target.closest('.cart-thumb, .cart-name') : null;
+      if (go) closeCart();
+    });
+  }
+
+  if (cartFab) cartFab.addEventListener('click', openCart);
+  if (cartClose) cartClose.addEventListener('click', closeCart);
+
+  if (cartDialog) {
+    cartDialog.addEventListener('click', function (e) {
+      if (e.target === cartDialog) closeCart();
+    });
+  }
+
+  if (cartNoteEl) {
+    cartNoteEl.textContent = (typeof SITE !== 'undefined' && SITE && SITE.cartNote)
+      ? SITE.cartNote
+      : '本站只帮你算总价，不能在线付款。确认后从上方联系方式找我购买。';
+  }
+
+  var clearArmed = 0;
+  if (cartClearBtn) {
+    cartClearBtn.addEventListener('click', function () {
+      if (cart.length === 0) return;
+      var now = Date.now();
+      if (now - clearArmed > 2500) {
+        clearArmed = now;
+        cartClearBtn.textContent = '再点一次清空';
+        cartClearBtn.classList.add('is-armed');
+        window.setTimeout(function () {
+          if (Date.now() - clearArmed >= 2400) {
+            cartClearBtn.textContent = '清空';
+            cartClearBtn.classList.remove('is-armed');
+          }
+        }, 2600);
+        return;
+      }
+      cart = [];
+      saveCart();
+      updateCart();
+      cartClearBtn.textContent = '清空';
+      cartClearBtn.classList.remove('is-armed');
+    });
+  }
+
+  if (cartCopyBtn) {
+    cartCopyBtn.addEventListener('click', function () {
+      if (cart.length === 0) return;
+      var old = cartCopyBtn.textContent;
+      copyText(cartText(), function () {
+        cartCopyBtn.textContent = '已复制，去发给我吧';
+        cartCopyBtn.classList.add('is-done');
+        window.setTimeout(function () {
+          cartCopyBtn.textContent = old;
+          cartCopyBtn.classList.remove('is-done');
+        }, 2200);
+      });
+    });
+  }
+
+  /* ============================================================
      列表：封面 / 卡片
      ============================================================ */
 
@@ -215,12 +555,18 @@
   }
 
   function createCard(work, index) {
-    var card = document.createElement('a');
+    var card = document.createElement('article');
     card.className = 'card';
-    card.href = '#/work/' + encodeURIComponent(work.id);
     card.style.animationDelay = Math.min(index * 45, 400) + 'ms';
 
-    card.appendChild(createCover(work, index === 0));
+    // 整张卡片是一个链接（铺满的 .card-link），加购按钮浮在它上面，
+    // 这样按钮不用嵌在 <a> 里，点加号也不会顺手跳详情页
+    var link = document.createElement('a');
+    link.className = 'card-link';
+    link.href = '#/work/' + encodeURIComponent(work.id);
+    link.setAttribute('aria-label', (work.title || '作品') + '，查看详情');
+
+    link.appendChild(createCover(work, index === 0));
 
     var body = document.createElement('div');
     body.className = 'card-body';
@@ -244,7 +590,19 @@
       body.appendChild(tagWrap);
     }
 
-    card.appendChild(body);
+    link.appendChild(body);
+    card.appendChild(link);
+
+    var addBtn = document.createElement('button');
+    addBtn.type = 'button';
+    addBtn.className = 'cart-add js-cart-toggle';
+    addBtn.setAttribute('data-cart-id', work.id);
+    addBtn.setAttribute('data-variant', 'icon');
+    addBtn.setAttribute('aria-pressed', 'false');
+    addBtn.setAttribute('aria-label', '把「' + (work.title || '这件作品') + '」加入购物车');
+    addBtn.innerHTML = ICON_PLUS;
+    card.appendChild(addBtn);
+
     return card;
   }
 
@@ -540,6 +898,9 @@
       gridEl.appendChild(createCard(work, i));
     });
 
+    // 筛选 / 搜索会重建卡片，已加入的作品要重新点亮加号
+    syncCartButtons();
+
     if (countEl) countEl.textContent = String(items.length);
 
     if (items.length === 0) {
@@ -670,6 +1031,32 @@
       detailEl.appendChild(tagWrap);
     }
 
+    // 加购区：只有单价和加购按钮，没有任何下单 / 付款入口
+    var price = workPrice(work);
+    var buy = document.createElement('div');
+    buy.className = 'buy-row';
+
+    var priceBox = document.createElement('span');
+    priceBox.className = 'buy-price' + (typeof price === 'number' ? '' : ' buy-price--tbd');
+    priceBox.textContent = priceText(price);
+
+    var buyBtn = document.createElement('button');
+    buyBtn.type = 'button';
+    buyBtn.className = 'buy-btn js-cart-toggle';
+    buyBtn.setAttribute('data-cart-id', work.id);
+    buyBtn.setAttribute('data-variant', 'text');
+    buyBtn.setAttribute('aria-pressed', 'false');
+    buyBtn.textContent = inCart(work.id) ? '已加入 · 点此移除' : '加入购物车';
+
+    buy.appendChild(priceBox);
+    buy.appendChild(buyBtn);
+    detailEl.appendChild(buy);
+
+    var buyHint = document.createElement('p');
+    buyHint.className = 'buy-hint';
+    buyHint.textContent = '加购只是先把总价算出来，本站不能付款；确认后找我微信 / QQ 购买。';
+    detailEl.appendChild(buyHint);
+
     // AI 生成标识（显式）：固定文案，不带工具名，所有作品统一这一句
     if (isAI(work)) {
       var note = document.createElement('p');
@@ -701,6 +1088,7 @@
     }
 
     renderPager(idx);
+    syncCartButtons();
     document.title = (work.title || '作品') + ' · 攻藤新一 AIart';
   }
 
@@ -861,4 +1249,5 @@
   renderFilters();
   renderGrid();
   route();
+  updateCart();
 })();
