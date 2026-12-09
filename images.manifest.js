@@ -1,6 +1,198 @@
 /* 本文件由 tools/optimize.py 自动生成，请勿手改。
    删掉也不影响页面，只是会退回直接加载原图。 */
 const IMG_MANIFEST = {
+  "images/a-01-cover.webp": {
+    "w": 1080,
+    "h": 1620,
+    "thumb": [
+      [
+        400,
+        "images/thumbs/a-01-cover-400.webp"
+      ],
+      [
+        800,
+        "images/thumbs/a-01-cover-800.webp"
+      ]
+    ],
+    "view": "images/view/a-01-cover.webp",
+    "full": "images/full/a-01-cover.webp"
+  },
+  "images/a-02-cover.webp": {
+    "w": 1080,
+    "h": 1620,
+    "thumb": [
+      [
+        400,
+        "images/thumbs/a-02-cover-400.webp"
+      ],
+      [
+        800,
+        "images/thumbs/a-02-cover-800.webp"
+      ]
+    ],
+    "view": "images/view/a-02-cover.webp",
+    "full": "images/full/a-02-cover.webp"
+  },
+  "images/a-03-cover.webp": {
+    "w": 1080,
+    "h": 1620,
+    "thumb": [
+      [
+        400,
+        "images/thumbs/a-03-cover-400.webp"
+      ],
+      [
+        800,
+        "images/thumbs/a-03-cover-800.webp"
+      ]
+    ],
+    "view": "images/view/a-03-cover.webp",
+    "full": "images/full/a-03-cover.webp"
+  },
+  "images/a-04-cover.webp": {
+    "w": 1080,
+    "h": 1620,
+    "thumb": [
+      [
+        400,
+        "images/thumbs/a-04-cover-400.webp"
+      ],
+      [
+        800,
+        "images/thumbs/a-04-cover-800.webp"
+      ]
+    ],
+    "view": "images/view/a-04-cover.webp",
+    "full": "images/full/a-04-cover.webp"
+  },
+  "images/a-05-cover.webp": {
+    "w": 1080,
+    "h": 1620,
+    "thumb": [
+      [
+        400,
+        "images/thumbs/a-05-cover-400.webp"
+      ],
+      [
+        800,
+        "images/thumbs/a-05-cover-800.webp"
+      ]
+    ],
+    "view": "images/view/a-05-cover.webp",
+    "full": "images/full/a-05-cover.webp"
+  },
+  "images/a-06-cover.webp": {
+    "w": 1080,
+    "h": 1620,
+    "thumb": [
+      [
+        400,
+        "images/thumbs/a-06-cover-400.webp"
+      ],
+      [
+        800,
+        "images/thumbs/a-06-cover-800.webp"
+      ]
+    ],
+    "view": "images/view/a-06-cover.webp",
+    "full": "images/full/a-06-cover.webp"
+  },
+  "images/a-07-cover.webp": {
+    "w": 1080,
+    "h": 1620,
+    "thumb": [
+      [
+        400,
+        "images/thumbs/a-07-cover-400.webp"
+      ],
+      [
+        800,
+        "images/thumbs/a-07-cover-800.webp"
+      ]
+    ],
+    "view": "images/view/a-07-cover.webp",
+    "full": "images/full/a-07-cover.webp"
+  },
+  "images/a-08-cover.webp": {
+    "w": 1080,
+    "h": 1620,
+    "thumb": [
+      [
+        400,
+        "images/thumbs/a-08-cover-400.webp"
+      ],
+      [
+        800,
+        "images/thumbs/a-08-cover-800.webp"
+      ]
+    ],
+    "view": "images/view/a-08-cover.webp",
+    "full": "images/full/a-08-cover.webp"
+  },
+  "images/a-09-cover.webp": {
+    "w": 1080,
+    "h": 1620,
+    "thumb": [
+      [
+        400,
+        "images/thumbs/a-09-cover-400.webp"
+      ],
+      [
+        800,
+        "images/thumbs/a-09-cover-800.webp"
+      ]
+    ],
+    "view": "images/view/a-09-cover.webp",
+    "full": "images/full/a-09-cover.webp"
+  },
+  "images/a-10-cover.webp": {
+    "w": 1080,
+    "h": 1620,
+    "thumb": [
+      [
+        400,
+        "images/thumbs/a-10-cover-400.webp"
+      ],
+      [
+        800,
+        "images/thumbs/a-10-cover-800.webp"
+      ]
+    ],
+    "view": "images/view/a-10-cover.webp",
+    "full": "images/full/a-10-cover.webp"
+  },
+  "images/a-11-cover.webp": {
+    "w": 1080,
+    "h": 1620,
+    "thumb": [
+      [
+        400,
+        "images/thumbs/a-11-cover-400.webp"
+      ],
+      [
+        800,
+        "images/thumbs/a-11-cover-800.webp"
+      ]
+    ],
+    "view": "images/view/a-11-cover.webp",
+    "full": "images/full/a-11-cover.webp"
+  },
+  "images/a-12-cover.webp": {
+    "w": 1080,
+    "h": 1620,
+    "thumb": [
+      [
+        400,
+        "images/thumbs/a-12-cover-400.webp"
+      ],
+      [
+        800,
+        "images/thumbs/a-12-cover-800.webp"
+      ]
+    ],
+    "view": "images/view/a-12-cover.webp",
+    "full": "images/full/a-12-cover.webp"
+  },
   "images/b-01-cover.webp": {
     "w": 760,
     "h": 1139,

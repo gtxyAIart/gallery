@@ -37,7 +37,8 @@ const SITE = {
     { label: "B系列8元",  tag: "B系列" },
     { label: "C系列16元", tag: "C系列" },
     "原神",
-    "崩铁"
+    "崩铁",
+    "王者荣耀"
   ],
 
   contacts: [
@@ -106,6 +107,150 @@ const SITE = {
    ============================================================ */
 
 const WORKS = [
+  {
+    id: "a-01",
+    title: "A系列足控图集包1号",
+    tags: ["远行商人", "足控", "A系列"],
+    date: "2026-12-09",
+    tool: "美图AI修复",
+    size: "1080 × 1620",
+    hue: 42,
+    cover: "images/a-01-cover.webp",
+    gallery: [],
+    desc: []
+  },
+  {
+    id: "a-02",
+    title: "A系列足控图集包2号",
+    tags: ["原神", "莱欧斯利", "足控", "A系列"],
+    date: "2026-12-09",
+    tool: "TensorArt",
+    size: "1080 × 1620",
+    hue: 42,
+    cover: "images/a-02-cover.webp",
+    gallery: [],
+    desc: []
+  },
+  {
+    id: "a-03",
+    title: "A系列足控图集包3号",
+    tags: ["原神", "莱欧斯利", "足控", "A系列"],
+    date: "2026-12-09",
+    tool: "TensorArt",
+    size: "1080 × 1620",
+    hue: 42,
+    cover: "images/a-03-cover.webp",
+    gallery: [],
+    desc: []
+  },
+  {
+    id: "a-04",
+    title: "A系列足控图集包4号",
+    tags: ["原神", "莱欧斯利", "足控", "A系列"],
+    date: "2026-12-09",
+    tool: "TensorArt",
+    size: "1080 × 1620",
+    hue: 42,
+    cover: "images/a-04-cover.webp",
+    gallery: [],
+    desc: []
+  },
+  {
+    id: "a-05",
+    title: "A系列足控图集包5号",
+    tags: ["崩铁", "丹恒", "足控", "A系列"],
+    date: "2026-12-09",
+    tool: "TensorArt",
+    size: "1080 × 1620",
+    hue: 42,
+    cover: "images/a-05-cover.webp",
+    gallery: [],
+    desc: []
+  },
+  {
+    id: "a-06",
+    title: "A系列足控图集包6号",
+    tags: ["原神", "达达利亚", "足控", "A系列"],
+    date: "2026-12-09",
+    tool: "TensorArt",
+    size: "1080 × 1620",
+    hue: 42,
+    cover: "images/a-06-cover.webp",
+    gallery: [],
+    desc: []
+  },
+  {
+    id: "a-07",
+    title: "A系列足控图集包7号",
+    tags: ["原神", "达达利亚", "足控", "A系列"],
+    date: "2026-12-09",
+    tool: "TensorArt",
+    size: "1080 × 1620",
+    hue: 42,
+    cover: "images/a-07-cover.webp",
+    gallery: [],
+    desc: []
+  },
+  {
+    id: "a-08",
+    title: "A系列足控图集包8号",
+    tags: ["原神", "基尼奇", "足控", "A系列"],
+    date: "2026-12-09",
+    tool: "TensorArt",
+    size: "1080 × 1620",
+    hue: 42,
+    cover: "images/a-08-cover.webp",
+    gallery: [],
+    desc: []
+  },
+  {
+    id: "a-09",
+    title: "A系列足控图集包9号",
+    tags: ["原神", "基尼奇", "足控", "A系列"],
+    date: "2026-12-09",
+    tool: "TensorArt",
+    size: "1080 × 1620",
+    hue: 42,
+    cover: "images/a-09-cover.webp",
+    gallery: [],
+    desc: []
+  },
+  {
+    id: "a-10",
+    title: "A系列足控图集包10号",
+    tags: ["程小时", "足控", "A系列"],
+    date: "2026-12-09",
+    tool: "TensorArt",
+    size: "1080 × 1620",
+    hue: 42,
+    cover: "images/a-10-cover.webp",
+    gallery: [],
+    desc: []
+  },
+  {
+    id: "a-11",
+    title: "A系列足控图集包11号",
+    tags: ["王者荣耀", "大禹", "足控", "A系列"],
+    date: "2026-12-09",
+    tool: "TensorArt",
+    size: "1080 × 1620",
+    hue: 42,
+    cover: "images/a-11-cover.webp",
+    gallery: [],
+    desc: []
+  },
+  {
+    id: "a-12",
+    title: "A系列足控图集包12号",
+    tags: ["王者荣耀", "大司命", "足控", "A系列"],
+    date: "2026-12-09",
+    tool: "TensorArt",
+    size: "1080 × 1620",
+    hue: 42,
+    cover: "images/a-12-cover.webp",
+    gallery: [],
+    desc: []
+  },
   {
     id: "b-01",
     title: "B系列足控图集包1号",
