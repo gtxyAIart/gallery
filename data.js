@@ -238,7 +238,7 @@ const WORKS = [
   {
     id: "a-10",
     title: "A系列足控图集包10号",
-    tags: ["程小时", "足控", "A系列"],
+    tags: ["王者荣耀", "大禹", "足控", "A系列"],
     date: "2026-12-09",
     tool: "TensorArt",
     size: "1080 × 1620",
@@ -250,24 +250,12 @@ const WORKS = [
   {
     id: "a-11",
     title: "A系列足控图集包11号",
-    tags: ["王者荣耀", "大禹", "足控", "A系列"],
-    date: "2026-12-09",
-    tool: "TensorArt",
-    size: "1080 × 1620",
-    hue: 42,
-    cover: "images/a-11-cover.webp",
-    gallery: [],
-    desc: []
-  },
-  {
-    id: "a-12",
-    title: "A系列足控图集包12号",
     tags: ["王者荣耀", "大司命", "足控", "A系列"],
     date: "2026-12-09",
     tool: "TensorArt",
     size: "1080 × 1620",
     hue: 42,
-    cover: "images/a-12-cover.webp",
+    cover: "images/a-11-cover.webp",
     gallery: [],
     desc: []
   },

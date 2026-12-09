@@ -177,22 +177,6 @@ const IMG_MANIFEST = {
     "view": "images/view/a-11-cover.webp",
     "full": "images/full/a-11-cover.webp"
   },
-  "images/a-12-cover.webp": {
-    "w": 1080,
-    "h": 1620,
-    "thumb": [
-      [
-        400,
-        "images/thumbs/a-12-cover-400.webp"
-      ],
-      [
-        800,
-        "images/thumbs/a-12-cover-800.webp"
-      ]
-    ],
-    "view": "images/view/a-12-cover.webp",
-    "full": "images/full/a-12-cover.webp"
-  },
   "images/b-01-cover.webp": {
     "w": 760,
     "h": 1139,
