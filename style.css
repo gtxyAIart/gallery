@@ -1204,7 +1204,10 @@ button.icard:hover .icard-cta-arrow { transform: translate(2px, -2px); }
   overflow-y: hidden;
   overscroll-behavior-x: contain;
   -webkit-overflow-scrolling: touch;
-  scrollbar-width: thin;
+  scrollbar-width: none; /* 滚动条不占高度，图片才能和容器底边贴合 */
+}
+.detail figure .fig-scroll::-webkit-scrollbar {
+  display: none;
 }
 .detail figure.is-wide .fig-scroll img {
   width: 100%;
