@@ -49,9 +49,9 @@ const SITE = {
 
   platforms: [
     { label: "公众号",  value: "攻藤新一AIart", brand: "wechat",      href: "https://mp.weixin.qq.com/s/y6W0nSlFKScAZ85rDBqRzg" },
-    { label: "抖音",    value: "抖音主页",      brand: "douyin",      href: "https://v.douyin.com/SZf9FDnbriw/" },
     { label: "B站 1号", value: "攻藤新一wallpaper", brand: "bilibili", note: "动态壁纸", href: "https://b23.tv/UzzpZhb" },
     { label: "B站 2号", value: "攻藤新一AIart",     brand: "bilibili", note: "竖屏壁纸", href: "https://b23.tv/TtXAW24" },
+    { label: "抖音",    value: "抖音主页",      brand: "douyin",      href: "https://v.douyin.com/SZf9FDnbriw/" },
     { label: "小红书 1号",  value: "攻藤新一wallpaper", brand: "xiaohongshu", note: "动态壁纸", href: "https://xhslink.com/o/9vSuzKhE3Xs" },
     { label: "小红书 2号",  value: "攻藤新一AIart",     brand: "xiaohongshu", note: "壁纸", href: "https://xhslink.com/o/ATb110A0fYo" }
   ],
