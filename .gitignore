@@ -2,6 +2,9 @@
 .workbuddy/
 .wbapp_*.genie
 
+# 独立仓库：联系方式名片页（已下线，代码留在本地）
+gtxy-card/
+
 # 系统垃圾文件
 .DS_Store
 Thumbs.db
