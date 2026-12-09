@@ -1610,6 +1610,24 @@ button.icard:hover .icard-cta-arrow { transform: translate(2px, -2px); }
   color: var(--text-3);
 }
 
+/* 优惠提示：单独一行、强调色，比上面那句说明更显眼一点 */
+.cart-promo {
+  margin: -3px 0 11px;
+  padding: 6px 9px;
+  border-radius: 7px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.55;
+}
+
+/* 深色下橙色底会被压暗，单独提一档，保证这句仍然跳出来 */
+[data-theme="dark"] .cart-promo {
+  background: rgba(255, 122, 69, 0.2);
+  color: #ffa578;
+}
+
 .cart-sum {
   display: flex;
   align-items: baseline;

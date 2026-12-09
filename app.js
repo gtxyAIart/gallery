@@ -47,6 +47,7 @@
   var cartNoneEl = document.getElementById('cartNone');
   var cartFootEl = document.getElementById('cartFoot');
   var cartNoteEl = document.getElementById('cartNote');
+  var cartPromoEl = document.getElementById('cartPromo');
   var cartSumCountEl = document.getElementById('cartSumCount');
   var cartSumTotalEl = document.getElementById('cartSumTotal');
   var cartClearBtn = document.getElementById('cartClear');
@@ -488,6 +489,17 @@
     cartNoteEl.textContent = (typeof SITE !== 'undefined' && SITE && SITE.cartNote)
       ? SITE.cartNote
       : '本站只帮你算总价，不能在线付款。确认后从上方联系方式找我购买。';
+  }
+
+  // 优惠提示：和上面的说明分开一行，单独用强调色，方便一眼看到
+  if (cartPromoEl) {
+    var promo = (typeof SITE !== 'undefined' && SITE) ? SITE.cartPromo : '';
+    if (promo) {
+      cartPromoEl.textContent = promo;
+      cartPromoEl.hidden = false;
+    } else {
+      cartPromoEl.hidden = true;
+    }
   }
 
   var clearArmed = 0;
