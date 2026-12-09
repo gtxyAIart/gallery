@@ -1198,6 +1198,24 @@ button.icard:hover .icard-cta-arrow { transform: translate(2px, -2px); }
   cursor: zoom-in;
 }
 
+/* 超宽对比拼图：窄屏按固定宽度渲染 + 横向滚动，手指左右滑即可看清每一格 */
+.detail figure .fig-scroll {
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+.detail figure.is-wide .fig-scroll img {
+  width: 100%;
+}
+@media (max-width: 619px) {
+  .detail figure.is-wide .fig-scroll img {
+    width: 780px;
+    max-width: none;
+  }
+}
+
 .detail figure .ph {
   display: none;
   flex-direction: column;

@@ -1000,6 +1000,12 @@
 
     var caption = work.title + (total > 1 ? ' · ' + (i + 1) + '/' + total : '');
 
+    // 三种 / 四种对比拼图这类超宽图：手机上整幅缩小会看不清，
+    // 改成「按 760px 宽渲染 + 容器横向滚动」，手指左右滑即可看细节
+    var entry = entryFor(src);
+    var isWide = !!(entry && entry.w && entry.h && entry.w / entry.h >= 1.5);
+    if (isWide) fig.classList.add('is-wide');
+
     var img = makeImage(src, 'view', {
       alt: work.title + (total > 1 ? ' 第 ' + (i + 1) + ' 张' : ''),
       box: fig,
@@ -1015,7 +1021,11 @@
       fig.classList.add('is-placeholder');
     }
 
-    fig.appendChild(img);
+    var scrollBox = document.createElement('div');
+    scrollBox.className = 'fig-scroll';
+    scrollBox.appendChild(img);
+    fig.appendChild(scrollBox);
+
     fig.appendChild(placeholderNode(total > 1 ? '详细图 ' + (i + 1) : '详细图'));
     if (isAI(work)) fig.appendChild(aiBadge());
     return fig;

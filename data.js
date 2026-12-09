@@ -136,7 +136,7 @@ const WORKS = [
     size: "1080 × 1620",
     hue: 42,
     cover: "images/a-01-cover.webp",
-    gallery: [],
+    gallery: ["images/a-01-cover.webp", "images/a-01-detail.webp"],
     desc: []
   },
   {
@@ -148,7 +148,7 @@ const WORKS = [
     size: "1080 × 1620",
     hue: 42,
     cover: "images/a-02-cover.webp",
-    gallery: [],
+    gallery: ["images/a-02-cover.webp", "images/a-02-detail.webp"],
     desc: []
   },
   {
@@ -160,7 +160,7 @@ const WORKS = [
     size: "1080 × 1620",
     hue: 42,
     cover: "images/a-03-cover.webp",
-    gallery: [],
+    gallery: ["images/a-03-cover.webp", "images/a-03-detail.webp"],
     desc: []
   },
   {
@@ -172,7 +172,7 @@ const WORKS = [
     size: "1080 × 1620",
     hue: 42,
     cover: "images/a-04-cover.webp",
-    gallery: [],
+    gallery: ["images/a-04-cover.webp", "images/a-04-detail.webp"],
     desc: []
   },
   {
@@ -184,7 +184,7 @@ const WORKS = [
     size: "1080 × 1620",
     hue: 42,
     cover: "images/a-05-cover.webp",
-    gallery: [],
+    gallery: ["images/a-05-cover.webp", "images/a-05-detail.webp"],
     desc: []
   },
   {
@@ -196,7 +196,7 @@ const WORKS = [
     size: "1080 × 1620",
     hue: 42,
     cover: "images/a-06-cover.webp",
-    gallery: [],
+    gallery: ["images/a-06-cover.webp", "images/a-06-detail.webp"],
     desc: []
   },
   {
@@ -208,7 +208,7 @@ const WORKS = [
     size: "1080 × 1620",
     hue: 42,
     cover: "images/a-07-cover.webp",
-    gallery: [],
+    gallery: ["images/a-07-cover.webp", "images/a-07-detail.webp"],
     desc: []
   },
   {
@@ -220,7 +220,7 @@ const WORKS = [
     size: "1080 × 1620",
     hue: 42,
     cover: "images/a-08-cover.webp",
-    gallery: [],
+    gallery: ["images/a-08-cover.webp", "images/a-08-detail.webp"],
     desc: []
   },
   {
@@ -232,7 +232,7 @@ const WORKS = [
     size: "1080 × 1620",
     hue: 42,
     cover: "images/a-09-cover.webp",
-    gallery: [],
+    gallery: ["images/a-09-cover.webp", "images/a-09-detail.webp"],
     desc: []
   },
   {
@@ -244,7 +244,7 @@ const WORKS = [
     size: "1080 × 1620",
     hue: 42,
     cover: "images/a-10-cover.webp",
-    gallery: [],
+    gallery: ["images/a-10-cover.webp", "images/a-10-detail.webp"],
     desc: []
   },
   {
@@ -256,7 +256,7 @@ const WORKS = [
     size: "1080 × 1620",
     hue: 42,
     cover: "images/a-11-cover.webp",
-    gallery: [],
+    gallery: ["images/a-11-cover.webp", "images/a-11-detail.webp"],
     desc: []
   },
   {
@@ -268,7 +268,7 @@ const WORKS = [
     size: "1080 × 1619",
     hue: 42,
     cover: "images/b-01-cover.webp",
-    gallery: ["images/b-01.webp"],
+    gallery: ["images/b-01.webp", "images/b-01-detail.webp"],
     desc: [
       "本图集包包含白袜，黑袜，黑丝，光脚四种。"
     ]
@@ -282,7 +282,7 @@ const WORKS = [
     size: "1080 × 1619",
     hue: 42,
     cover: "images/b-02-cover.webp",
-    gallery: [],
+    gallery: ["images/b-02-cover.webp", "images/b-02-detail.webp"],
     desc: []
   },
   {
@@ -294,7 +294,7 @@ const WORKS = [
     size: "1080 × 1619",
     hue: 42,
     cover: "images/b-03-cover.webp",
-    gallery: [],
+    gallery: ["images/b-03-cover.webp", "images/b-03-detail.webp"],
     desc: []
   },
   {
@@ -306,7 +306,7 @@ const WORKS = [
     size: "1080 × 1619",
     hue: 42,
     cover: "images/b-04-cover.webp",
-    gallery: [],
+    gallery: ["images/b-04-cover.webp", "images/b-04-detail.webp"],
     desc: []
   },
   {
