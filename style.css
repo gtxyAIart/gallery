@@ -34,6 +34,15 @@
 
   --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.09);
 
+  /* 背景流动光斑：四种颜色 + 浓淡，想换配色只改这几个值 */
+  --liquid-a: #ff7a18;
+  --liquid-b: #ff3d7f;
+  --liquid-c: #6a5cff;
+  --liquid-d: #00b8a9;
+  --liquid-ink: 0.8;
+  --liquid-wash: 0.46;
+  --liquid-blur: 30px;
+
   --maxw: 1180px;
 }
 
@@ -56,6 +65,15 @@
   --ph-ink-l: 60%;
 
   --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.45);
+
+  /* 深色下把光斑压暗一点、底噪抬高，避免抢正文 */
+  --liquid-a: #ff6a2a;
+  --liquid-b: #d63f8f;
+  --liquid-c: #6a5cff;
+  --liquid-d: #12a89b;
+  --liquid-ink: 0.62;
+  --liquid-wash: 0.30;
+  --liquid-blur: 34px;
 }
 
 [hidden] { display: none !important; }
@@ -71,6 +89,93 @@ body {
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* ---------------- 背景：流动的彩色液体 ---------------- */
+
+/* 固定在视口最底层。四个大光斑各走一条不同的漂移轨迹，
+   因为周期互不相同（22/28/33/25 秒且带负延迟），合起来永远不会重复，
+   看上去就是一直在缓慢流动。
+   动画只用 transform，走合成器，不触发内容重排重绘。 */
+.bg-liquid {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--bg);
+}
+
+.bg-liquid .blob {
+  position: absolute;
+  display: block;
+  width: clamp(480px, 76vmax, 1180px);
+  height: clamp(480px, 76vmax, 1180px);
+  border-radius: 50%;
+  opacity: var(--liquid-ink);
+  /* 把边界糊掉，四块颜色才会像液体一样黏在一起，而不是四个圆 */
+  filter: blur(var(--liquid-blur));
+  will-change: transform;
+  background: radial-gradient(
+    closest-side at 42% 58%,
+    var(--c) 0%,
+    color-mix(in srgb, var(--c) 72%, transparent) 26%,
+    color-mix(in srgb, var(--c) 34%, transparent) 50%,
+    color-mix(in srgb, var(--c) 10%, transparent) 72%,
+    transparent 96%
+  );
+}
+
+.blob-1 {
+  --c: var(--liquid-a);
+  top: -28vmax;
+  left: -8vmax;
+  animation: liquid-flow-a 22s ease-in-out infinite alternate;
+}
+.blob-2 {
+  --c: var(--liquid-b);
+  top: -4vmax;
+  right: -14vmax;
+  animation: liquid-flow-b 28s ease-in-out infinite alternate;
+  animation-delay: -8s;
+}
+.blob-3 {
+  --c: var(--liquid-c);
+  bottom: -22vmax;
+  left: 14vmax;
+  animation: liquid-flow-b 33s ease-in-out infinite alternate;
+  animation-delay: -15s;
+}
+.blob-4 {
+  --c: var(--liquid-d);
+  bottom: -26vmax;
+  right: -4vmax;
+  width: clamp(380px, 60vmax, 980px);
+  height: clamp(380px, 60vmax, 980px);
+  animation: liquid-flow-a 25s ease-in-out infinite alternate-reverse;
+  animation-delay: -22s;
+}
+
+/* 光斑之上再铺一层底色，把颜色压淡到「有流动感但不抢字」的程度 */
+.bg-wash {
+  position: absolute;
+  inset: 0;
+  display: block;
+  background: var(--bg);
+  opacity: var(--liquid-wash);
+}
+
+/* 各方向都带轻微的挤压缩放，配合偏心渐变，看起来像被搅动的液体 */
+@keyframes liquid-flow-a {
+  0%   { transform: translate3d(-4%, -2%, 0) scale(1.04, 0.96) rotate(0deg); }
+  50%  { transform: translate3d(12%, 9%, 0) scale(1.24, 1.06) rotate(22deg); }
+  100% { transform: translate3d(-2%, 16%, 0) scale(0.92, 1.16) rotate(-18deg); }
+}
+
+@keyframes liquid-flow-b {
+  0%   { transform: translate3d(3%, -5%, 0) scale(0.96, 1.06) rotate(-8deg); }
+  50%  { transform: translate3d(-13%, 7%, 0) scale(1.18, 0.94) rotate(-30deg); }
+  100% { transform: translate3d(6%, -12%, 0) scale(1.06, 1.2) rotate(12deg); }
 }
 
 img { max-width: 100%; }
@@ -1247,4 +1352,6 @@ button.icard:hover .icard-cta-arrow { transform: translate(2px, -2px); }
     transition-duration: 0.01ms !important;
   }
   .card { animation: none !important; }
+  /* 减弱动效时背景就定格成一张静态渐变，保留颜色但不动 */
+  .bg-liquid .blob { animation: none !important; transform: none !important; }
 }
