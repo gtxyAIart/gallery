@@ -19,6 +19,7 @@
   var resetBtn = document.getElementById('resetBtn');
   var countEl = document.getElementById('count');
   var searchInput = document.getElementById('searchInput');
+  var searchBtn = document.getElementById('searchBtn');
   var clearBtn = document.getElementById('clearSearch');
   var themeBtn = document.getElementById('themeBtn');
   var galleryView = document.getElementById('galleryView');
@@ -560,11 +561,39 @@
 
   /* ---------- 搜索 ---------- */
 
+  // 窄屏输入框只有 120 多像素宽，长提示词会被截掉半个字，
+  // 所以手机上换成等义的短提示词，宽屏保持完整的一句
+  var narrowMq = window.matchMedia('(max-width: 560px)');
+  function applySearchPlaceholder() {
+    var text = narrowMq.matches ? '搜索角色' : '搜索喜欢的角色';
+    if (searchInput.placeholder !== text) {
+      searchInput.placeholder = text;
+      searchInput.setAttribute('aria-label', text);
+    }
+  }
+  applySearchPlaceholder();
+  if (narrowMq.addEventListener) narrowMq.addEventListener('change', applySearchPlaceholder);
+
   searchInput.addEventListener('input', function () {
     state.query = searchInput.value.trim().toLowerCase();
     clearBtn.hidden = state.query === '';
     renderGrid();
   });
+
+  // 搜索按钮：输入时本来就已经实时筛了，这里负责「按下确认」的动作
+  // —— 收起手机键盘，并把结果列表带回视野
+  if (searchBtn) {
+    searchBtn.addEventListener('click', function () {
+      state.query = searchInput.value.trim().toLowerCase();
+      clearBtn.hidden = state.query === '';
+      renderGrid();
+      searchInput.blur();
+      if (state.query) {
+        var y = gridEl.getBoundingClientRect().top + window.pageYOffset - 88;
+        scrollToY(Math.max(0, y));
+      }
+    });
+  }
 
   clearBtn.addEventListener('click', function () {
     searchInput.value = '';

@@ -206,6 +206,31 @@ img { max-width: 100%; }
 .search-clear svg { width: 15px; height: 15px; }
 .search-clear:hover { color: var(--text); background: var(--line); }
 
+/* 搜索框右侧的实心按钮：输入时可以点，点完收键盘并把结果带进视野 */
+.search-btn {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 17px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.12s ease;
+}
+.search-btn:hover { background: color-mix(in srgb, var(--accent) 86%, #000); }
+.search-btn:active { transform: translateY(1px); }
+.search-btn-icon { display: none; width: 17px; height: 17px; }
+
 .icon-btn {
   flex: none;
   width: 38px;
@@ -452,6 +477,16 @@ a.icard:hover .icard-arrow {
 
 /* 深色背景下暗金会发闷，换成更亮的金色，卡片才有金属感 */
 [data-theme="dark"] .icard--gold { --brand: #e0b23f; }
+
+/* 会员价格是这一屏最该被看见的数字：单独放大加粗，
+   联系方式那张（QQ 号 / 微信号）保持原大小 */
+.icard--gold .icard-v {
+  font-size: 29px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
 
 .icard-brand {
   overflow: hidden;
@@ -752,6 +787,9 @@ button.icard:hover .icard-cta-arrow { transform: translate(2px, -2px); }
     letter-spacing: 0.06em;
   }
   .intro-cards--wide .icard-lg .icard-v { font-size: 16px; }
+
+  /* 会员价格不能被上面那条一起收小，保持比正文大一档 */
+  .intro-cards--wide .icard--gold .icard-v { font-size: 24px; }
   .intro-cards--wide .icard-cta { font-size: 10.5px; letter-spacing: 0.02em; }
 
   .intro-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -1191,6 +1229,10 @@ button.icard:hover .icard-cta-arrow { transform: translate(2px, -2px); }
   .intro-title { letter-spacing: -0.04em; }
   .icard-lg { padding: 16px 17px 15px; }
   .icard-lg .icard-v { font-size: 17px; }
+  .intro-cards--wide .icard--gold .icard-v { font-size: 21px; }
+  /* 头上多了个搜索按钮，窄屏把它的内边距收一档，别把输入框挤没 */
+  .search input { padding: 0 30px; font-size: 13px; }
+  .search-btn { height: 36px; padding: 0 11px; font-size: 13px; }
   .grid { gap: 10px; }
   .card-body { padding: 9px 10px 11px; gap: 6px; }
   .detail-desc p { font-size: 14.5px; }
