@@ -300,6 +300,17 @@ img { max-width: 100%; }
   color: var(--text-2);
 }
 
+/* 联系方式上方那行发货提醒：跟「AIart」同一支橙，
+   字号按大标题往下压两档，够醒目但不抢主标题 */
+.intro-ship {
+  margin: 26px 0 0;
+  font-size: clamp(21px, 3.9vw, 30px);
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  color: var(--accent);
+}
+
 .intro-sec { margin-top: 42px; }
 
 .intro-label {

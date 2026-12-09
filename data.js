@@ -22,6 +22,9 @@ const SITE = {
   // 一句话介绍，留空就不显示
   intro: "",
 
+  // 发货方式提示，显示在「联系方式」正上方（橙色大字），留空就不显示
+  shipping: "唯一发货方式：夸克网盘",
+
   contacts: [
     { label: "QQ 1号", value: "3082745463",  href: "", qr: "images/qr/qq-1.webp", brand: "qq" },
     { label: "QQ 2号", value: "3770117683",  href: "", qr: "images/qr/qq-2.webp", brand: "qq" },

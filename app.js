@@ -411,6 +411,14 @@
       el.appendChild(lede);
     }
 
+    // 发货方式提示：压在「联系方式」上方，橙色大字（留空则不显示）
+    if (SITE.shipping) {
+      var ship = document.createElement('p');
+      ship.className = 'intro-ship';
+      ship.textContent = SITE.shipping;
+      el.appendChild(ship);
+    }
+
     if ((SITE.contacts || []).length) {
       el.appendChild(introSection('联系方式', SITE.contacts.map(function (c) {
         return introCard(c, true);
