@@ -12,12 +12,12 @@
     "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-  --bg: #f6f6f3;
+  --bg: #eef5fa;
   --surface: #ffffff;
-  --surface-2: #ececea;
-  --text: #1b1b19;
-  --text-2: #71716a;
-  --text-3: #90908a;
+  --surface-2: #e5eef5;
+  --text: #17202a;
+  --text-2: #63707c;
+  --text-3: #84929e;
   --line: rgba(0, 0, 0, 0.08);
   --line-strong: rgba(0, 0, 0, 0.16);
   --accent: #d9480f;
@@ -34,25 +34,25 @@
 
   --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.09);
 
-  /* 背景流动光斑：四种颜色 + 浓淡，想换配色只改这几个值 */
-  --liquid-a: #ff7a18;
-  --liquid-b: #ff3d7f;
-  --liquid-c: #6a5cff;
-  --liquid-d: #00b8a9;
-  --liquid-ink: 0.8;
-  --liquid-wash: 0.46;
-  --liquid-blur: 30px;
+  /* 背景光：整站只用一种颜色（QQ 蓝），四个光斑同色，靠深浅叠出层次 */
+  --liquid-a: #12b7f5;
+  --liquid-b: #12b7f5;
+  --liquid-c: #12b7f5;
+  --liquid-d: #12b7f5;
+  --liquid-ink: 0.28;
+  --liquid-wash: 0.54;
+  --liquid-blur: 46px;
 
   --maxw: 1180px;
 }
 
 [data-theme="dark"] {
-  --bg: #131312;
-  --surface: #1c1c1a;
-  --surface-2: #272725;
-  --text: #eaeae5;
-  --text-2: #9a9a91;
-  --text-3: #6b6b64;
+  --bg: #0b141b;
+  --surface: #131d25;
+  --surface-2: #1b2831;
+  --text: #e8eef3;
+  --text-2: #94a3b0;
+  --text-3: #66757f;
   --line: rgba(255, 255, 255, 0.09);
   --line-strong: rgba(255, 255, 255, 0.2);
   --accent: #ff7a45;
@@ -66,14 +66,14 @@
 
   --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.45);
 
-  /* 深色下把光斑压暗一点、底噪抬高，避免抢正文 */
-  --liquid-a: #ff6a2a;
-  --liquid-b: #d63f8f;
-  --liquid-c: #6a5cff;
-  --liquid-d: #12a89b;
-  --liquid-ink: 0.62;
-  --liquid-wash: 0.30;
-  --liquid-blur: 34px;
+  /* 深色下同样只用一种 QQ 蓝，压暗一点避免抢正文 */
+  --liquid-a: #12b7f5;
+  --liquid-b: #12b7f5;
+  --liquid-c: #12b7f5;
+  --liquid-d: #12b7f5;
+  --liquid-ink: 0.34;
+  --liquid-wash: 0.58;
+  --liquid-blur: 50px;
 }
 
 [hidden] { display: none !important; }
@@ -371,7 +371,7 @@ img { max-width: 100%; }
   padding: 58px 0 6px;
 }
 
-/* 顶部一层很淡的主色光晕，深色模式下会给画面一点纵深 */
+/* 顶部一层很淡的背景光，颜色与背景同一色系（QQ 蓝），不引入第二种色相 */
 .intro::before {
   content: "";
   position: absolute;
@@ -379,8 +379,12 @@ img { max-width: 100%; }
   left: 0;
   right: 0;
   height: 480px;
-  background: radial-gradient(50% 50% at 50% 50%, var(--accent-soft) 0%, transparent 72%);
-  opacity: 0.7;
+  background: radial-gradient(
+    50% 50% at 50% 50%,
+    color-mix(in srgb, var(--liquid-a) 16%, transparent) 0%,
+    transparent 70%
+  );
+  opacity: 0.8;
   pointer-events: none;
 }
 
