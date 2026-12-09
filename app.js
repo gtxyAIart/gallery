@@ -806,30 +806,6 @@
       });
       el.appendChild(terms);
     }
-
-    if (SITE.note) {
-      var note = document.createElement('p');
-      note.className = 'intro-note';
-      note.textContent = SITE.note;
-      el.appendChild(note);
-    }
-
-    if ((SITE.stats || []).length) {
-      var wrap = document.createElement('div');
-      wrap.className = 'intro-stats';
-      SITE.stats.forEach(function (s) {
-        var box = document.createElement('div');
-        box.className = 'intro-stat';
-        var b = document.createElement('b');
-        b.textContent = s.value || '';
-        var l = document.createElement('span');
-        l.textContent = s.label || '';
-        box.appendChild(b);
-        box.appendChild(l);
-        wrap.appendChild(box);
-      });
-      el.appendChild(wrap);
-    }
   }
 
   /* 筛选栏要显示的标签。
@@ -1045,6 +1021,17 @@
 
     // 加购区：只有单价和加购按钮，没有任何下单 / 付款入口
     var price = workPrice(work);
+
+    // 价格上方一行：这个系列图集里都包含哪几种（按 tags 命中的系列取文案）
+    var packSeries = workSeries(work);
+    var packMap = (typeof SITE !== 'undefined' && SITE && SITE.packNote) || {};
+    if (packSeries && packMap[packSeries]) {
+      var packNote = document.createElement('p');
+      packNote.className = 'pack-note';
+      packNote.textContent = packMap[packSeries];
+      detailEl.appendChild(packNote);
+    }
+
     var buy = document.createElement('div');
     buy.className = 'buy-row';
 
