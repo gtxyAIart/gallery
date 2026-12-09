@@ -770,6 +770,14 @@
       el.appendChild(ship);
     }
 
+    // 发货方式下面那行声明：字号跟着「联系方式」标题走，颜色压一档（留空则不显示）
+    if (SITE.nsfwNote) {
+      var nsfw = document.createElement('p');
+      nsfw.className = 'intro-nsfw';
+      nsfw.textContent = SITE.nsfwNote;
+      el.appendChild(nsfw);
+    }
+
     if ((SITE.contacts || []).length) {
       el.appendChild(introSection('联系方式', SITE.contacts.map(function (c) {
         return introCard(c, true);

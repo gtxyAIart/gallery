@@ -447,8 +447,18 @@ img { max-width: 100%; }
   color: var(--accent);
 }
 
-.intro-sec { margin-top: 42px; }
+/* 发货提醒下面那行内容声明：字号对齐「联系方式」中标题，
+   颜色压到次要色，读起来是补充说明而不是第二个标题 */
+.intro-nsfw {
+  margin: 14px 0 0;
+  font-size: clamp(16px, 1.7vw, 18px);
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+  color: var(--text-2);
+}
 
+.intro-sec { margin-top: 42px; }
 /* 「联系方式 / 各平台账号 / 成为会员」按中标题层级做：
    比正文大、用主文字色、半粗；前面加一道短竖线，扫视时更容易定位 */
 .intro-label {
