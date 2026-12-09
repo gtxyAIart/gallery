@@ -482,6 +482,17 @@ img { max-width: 100%; }
   background: var(--accent);
 }
 
+/* 标题后面那半句括号提示（「（点击卡片跳转页面）」这类）：
+   压成小字当注释，别跟标题抢，长到换行也不会撑破 */
+.sec-hint {
+  margin-left: 2px;
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  line-height: 1.4;
+  color: var(--text-2);
+}
+
 .intro-cards {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -892,6 +903,7 @@ button.icard:hover .icard-cta-arrow { transform: translate(2px, -2px); }
 
 @media (max-width: 760px) {
   .intro-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sec-hint { font-size: 12px; }
   /* 联系方式 / 成为会员 手机上也走两列，和「各平台账号」保持一致；
      三张卡时第三张单独一行，与平台区同样的排法 */
   .intro-cards--wide { grid-template-columns: repeat(2, minmax(0, 1fr)); }

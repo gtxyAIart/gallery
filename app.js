@@ -730,7 +730,17 @@
 
     var h = document.createElement('h2');
     h.className = 'intro-label';
-    h.textContent = title;
+    // 标题里如果有中文括号，括号部分缩成小字当操作提示（如「（点击卡片跳转页面）」）
+    var pCut = title.indexOf('（');
+    if (pCut > 0) {
+      h.appendChild(document.createTextNode(title.slice(0, pCut)));
+      var hint = document.createElement('span');
+      hint.className = 'sec-hint';
+      hint.textContent = title.slice(pCut);
+      h.appendChild(hint);
+    } else {
+      h.textContent = title;
+    }
     sec.appendChild(h);
 
     var row = document.createElement('div');
@@ -790,13 +800,13 @@
     }
 
     if ((SITE.contacts || []).length) {
-      el.appendChild(introSection('联系方式', SITE.contacts.map(function (c) {
+      el.appendChild(introSection('联系方式（点击卡片弹出二维码）', SITE.contacts.map(function (c) {
         return introCard(c, true);
       }), 'wide'));
     }
 
     if ((SITE.platforms || []).length) {
-      el.appendChild(introSection('各平台账号', SITE.platforms.map(function (p) {
+      el.appendChild(introSection('各平台账号（点击卡片跳转页面）', SITE.platforms.map(function (p) {
         return introCard(p, false);
       }), 'trio'));
     }

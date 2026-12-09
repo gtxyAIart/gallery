@@ -272,5 +272,37 @@ const IMG_MANIFEST = {
     ],
     "view": "images/view/b-04-cover.webp",
     "full": "images/full/b-04-cover.webp"
+  },
+  "images/c-01-cover.webp": {
+    "w": 1080,
+    "h": 1620,
+    "thumb": [
+      [
+        400,
+        "images/thumbs/c-01-cover-400.webp"
+      ],
+      [
+        800,
+        "images/thumbs/c-01-cover-800.webp"
+      ]
+    ],
+    "view": "images/view/c-01-cover.webp",
+    "full": "images/full/c-01-cover.webp"
+  },
+  "images/c-02-cover.webp": {
+    "w": 1080,
+    "h": 1620,
+    "thumb": [
+      [
+        400,
+        "images/thumbs/c-02-cover-400.webp"
+      ],
+      [
+        800,
+        "images/thumbs/c-02-cover-800.webp"
+      ]
+    ],
+    "view": "images/view/c-02-cover.webp",
+    "full": "images/full/c-02-cover.webp"
   }
 };

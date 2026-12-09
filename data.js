@@ -320,5 +320,29 @@ const WORKS = [
     cover: "images/b-04-cover.webp",
     gallery: [],
     desc: []
+  },
+  {
+    id: "c-01",
+    title: "C系列大图集包1号",
+    tags: ["足控", "C系列"],
+    date: "2026-12-09",
+    tool: "ComfyUI",
+    size: "1080 × 1620",
+    hue: 205,
+    cover: "images/c-01-cover.webp",
+    gallery: [],
+    desc: []
+  },
+  {
+    id: "c-02",
+    title: "C系列大图集包2号",
+    tags: ["足控", "C系列"],
+    date: "2026-12-09",
+    tool: "ComfyUI",
+    size: "1080 × 1620",
+    hue: 205,
+    cover: "images/c-02-cover.webp",
+    gallery: [],
+    desc: []
   }
 ];
