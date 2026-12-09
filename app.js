@@ -418,12 +418,19 @@
     }
 
     // 会员说明：紧跟在金色卡片下面，一段一条
+    // 每项可以是字符串，也可以是 { text, tone }，tone 用来强调某一段
     if ((SITE.membershipNote || []).length) {
       var terms = document.createElement('div');
       terms.className = 'member-terms';
-      SITE.membershipNote.forEach(function (text) {
+      SITE.membershipNote.forEach(function (item) {
         var p = document.createElement('p');
-        p.textContent = text;
+        if (item && typeof item === 'object') {
+          p.textContent = item.text || '';
+          if (item.tone === 'strong') p.className = 'is-strong';
+          else if (item.tone === 'warn') p.className = 'is-warn';
+        } else {
+          p.textContent = item;
+        }
         terms.appendChild(p);
       });
       el.appendChild(terms);
