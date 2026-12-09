@@ -247,7 +247,7 @@
       tags.forEach(function (t) {
         var s = document.createElement('span');
         s.className = 'tag';
-        s.textContent = t;
+        s.textContent = tagLabel(t);
         tagWrap.appendChild(s);
       });
       body.appendChild(tagWrap);
@@ -490,6 +490,22 @@
     return allTags().map(function (t) { return { label: t, tag: t }; });
   }
 
+  /* 作品标签的显示文案。
+     筛选栏里给某个 tag 配了 label 的（比如 B系列 → B系列8元），
+     卡片和详情页上的标签也显示同一个文案，两处就不会打架。
+     没配过的 tag（原神、莱欧斯利这类）原样显示。 */
+  var TAG_LABEL_MAP = null;
+
+  function tagLabel(tag) {
+    if (!TAG_LABEL_MAP) {
+      TAG_LABEL_MAP = {};
+      filterDefs().forEach(function (d) {
+        if (!TAG_LABEL_MAP[d.tag]) TAG_LABEL_MAP[d.tag] = d.label;
+      });
+    }
+    return TAG_LABEL_MAP[tag] || tag;
+  }
+
   function renderFilters() {
     filtersEl.innerHTML = '';
     var defs = [{ label: '全部', tag: '全部' }].concat(filterDefs());
@@ -516,8 +532,10 @@
     var q = state.query;
     if (!q) return true;
 
+    // 标签的显示文案也进搜索词，搜「B系列8元」同样能命中
     var hay = [work.title || '', work.tool || '']
       .concat(work.tags || [])
+      .concat((work.tags || []).map(tagLabel))
       .concat(work.desc || [])
       .join(' ')
       .toLowerCase();
@@ -545,7 +563,7 @@
         emptyHintEl.textContent = '没有找到和「' + state.query + '」相关的作品，换个关键词试试。';
         resetBtn.hidden = false;
       } else {
-        emptyHintEl.textContent = '「' + state.tag + '」下还没有作品。';
+        emptyHintEl.textContent = '「' + tagLabel(state.tag) + '」下还没有作品。';
         resetBtn.hidden = false;
       }
     } else {
@@ -640,7 +658,7 @@
       work.tags.forEach(function (t) {
         var s = document.createElement('span');
         s.className = 'tag';
-        s.textContent = t;
+        s.textContent = tagLabel(t);
         tagWrap.appendChild(s);
       });
       detailEl.appendChild(tagWrap);

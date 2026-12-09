@@ -32,6 +32,7 @@ const SITE = {
   /* 筛选栏标签：顺序就是这里的顺序，不再从作品 tags 自动生成。
      「B系列8元」这类按钮，显示的是带价格的文案，实际匹配作品里的「B系列」。 */
   filters: [
+    "足控",
     { label: "A系列8元",  tag: "A系列" },
     { label: "B系列8元",  tag: "B系列" },
     { label: "C系列16元", tag: "C系列" },
@@ -107,7 +108,7 @@ const SITE = {
 const WORKS = [
   {
     id: "b-01",
-    title: "1号",
+    title: "B系列足控图集包1号",
     tags: ["原神", "莱欧斯利", "足控", "B系列"],
     date: "2026-12-08",
     tool: "ComfyUI",
