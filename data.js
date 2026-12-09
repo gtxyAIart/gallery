@@ -36,6 +36,15 @@ const SITE = {
     { label: "小红书",  value: "27299521052",       brand: "xiaohongshu", note: "动态壁纸", href: "https://xhslink.com/o/9vSuzKhE3Xs" }
   ],
 
+  /* 会员群：金色卡片，三列大卡片（和联系方式同一套样式）
+     label 是群名，value 是价格，brand 固定写 "gold"
+     cta 是卡片底部那行小字，不写就显示「链接待补充」 */
+  membership: [
+    { label: "竖屏壁纸会员群", value: "24.9¥", brand: "gold", cta: "联系上方 QQ / 微信入群" },
+    { label: "横屏壁纸会员群", value: "16.9¥", brand: "gold", cta: "联系上方 QQ / 微信入群" },
+    { label: "动态壁纸会员群", value: "16.9¥", brand: "gold", cta: "联系上方 QQ / 微信入群" }
+  ],
+
   note: "付费图集包会持续更新，免费图固定不更新，还有定制 LoRA 代训练服务",
 
   stats: [

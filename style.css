@@ -416,6 +416,10 @@ a.icard:hover .icard-arrow {
 .icard--douyin      { --brand: #8b5cf6; }  /* 抖音 · 紫 */
 .icard--bilibili    { --brand: #fb7299; }  /* B站 · 粉 */
 .icard--xiaohongshu { --brand: #ff2442; }  /* 小红书 · 红 */
+.icard--gold        { --brand: #c9971f; }  /* 会员群 · 金 */
+
+/* 深色背景下暗金会发闷，换成更亮的金色，卡片才有金属感 */
+[data-theme="dark"] .icard--gold { --brand: #e0b23f; }
 
 .icard-brand {
   overflow: hidden;
@@ -439,6 +443,19 @@ a.icard:hover .icard-arrow {
     linear-gradient(158deg,
       color-mix(in srgb, var(--brand) 17%, var(--surface)) 0%,
       color-mix(in srgb, var(--brand) 5%, var(--surface)) 48%,
+      var(--surface) 100%);
+}
+
+/* 金色卡片在深色背景里再亮一档，否则会被压成古铜色 */
+[data-theme="dark"] .icard--gold {
+  border-color: color-mix(in srgb, var(--brand) 50%, var(--line));
+  background:
+    radial-gradient(130% 130% at 0% 0%,
+      color-mix(in srgb, var(--brand) 34%, transparent) 0%,
+      transparent 62%),
+    linear-gradient(158deg,
+      color-mix(in srgb, var(--brand) 22%, var(--surface)) 0%,
+      color-mix(in srgb, var(--brand) 7%, var(--surface)) 50%,
       var(--surface) 100%);
 }
 
@@ -484,6 +501,9 @@ button.icard:hover .icard-cta-arrow { transform: translate(2px, -2px); }
 
 /* 还没填链接的卡片，小字压暗，别让人误以为能点（但要看得清） */
 .icard-cta--off { color: var(--text-2); }
+
+/* 会员卡片的说明文案：不是按钮，所以不加箭头，颜色跟着品牌金走 */
+.icard-cta--hint { color: color-mix(in srgb, var(--brand) 52%, var(--text)); }
 
 /* 联系方式卡片：点开是二维码，用主色提示一下 */
 .icard-cta--qr { color: var(--accent); }

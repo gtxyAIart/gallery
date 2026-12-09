@@ -323,12 +323,13 @@
     // 卡片底部统一加一行小字：能点的写清楚点下去会发生什么
     if (item.brand || isQr) {
       var canClick = isLink || isQr;
+      var customText = !!item.cta;
       var cta = document.createElement('span');
       cta.className = 'icard-cta' +
-        (canClick ? '' : ' icard-cta--off') +
+        (canClick ? '' : (customText ? ' icard-cta--hint' : ' icard-cta--off')) +
         (item.brand ? '' : ' icard-cta--qr');
       cta.appendChild(document.createTextNode(
-        isQr ? '点击看二维码' : (isLink ? '点击跳转' : '链接待补充')));
+        item.cta || (isQr ? '点击看二维码' : (isLink ? '点击跳转' : '链接待补充'))));
       if (canClick) {
         var ctaArrow = document.createElement('span');
         ctaArrow.className = 'icard-cta-arrow';
@@ -409,6 +410,12 @@
       el.appendChild(introSection('各平台账号', SITE.platforms.map(function (p) {
         return introCard(p, false);
       }), ''));
+    }
+
+    if ((SITE.membership || []).length) {
+      el.appendChild(introSection('成为会员', SITE.membership.map(function (m) {
+        return introCard(m, true);
+      }), 'wide'));
     }
 
     if (SITE.note) {
