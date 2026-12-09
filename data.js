@@ -61,11 +61,12 @@ const SITE = {
 
   /* 会员群：金色卡片，三列大卡片（和联系方式同一套样式）
      label 是群名，value 是价格，brand 固定写 "gold"
+     count 是群名后面那个小徽标（目前有多少存量），不写就不显示
      cta 是卡片底部那行小字，不写就显示「链接待补充」 */
   membership: [
-    { label: "竖屏壁纸会员群（Q群夸克网盘）", value: "24.9¥", brand: "gold", cta: "联系上方QQ/微信加入会员" },
-    { label: "横屏壁纸会员群（Q群夸克网盘）", value: "16.9¥", brand: "gold", cta: "联系上方QQ/微信加入会员" },
-    { label: "动态壁纸会员群（Q群夸克网盘）", value: "16.9¥", brand: "gold", cta: "联系上方QQ/微信加入会员" }
+    { label: "竖屏壁纸会员群（Q群夸克网盘）", count: "目前 2400+ 张图", value: "24.9¥", brand: "gold", cta: "联系上方QQ/微信加入会员" },
+    { label: "横屏壁纸会员群（Q群夸克网盘）", count: "目前 800+ 张图",  value: "16.9¥", brand: "gold", cta: "联系上方QQ/微信加入会员" },
+    { label: "动态壁纸会员群（Q群夸克网盘）", count: "目前 46+ 个视频",  value: "16.9¥", brand: "gold", cta: "联系上方QQ/微信加入会员" }
   ],
 
   /* 会员说明：显示在会员卡片正下方，每一项是一段。

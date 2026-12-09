@@ -143,10 +143,11 @@ const SITE = {
     { label: "小红书",  value: "27299521052",       brand: "xiaohongshu", note: "动态壁纸", href: "" }
   ],
 
+  // count 是群名后面的小徽标（存量数量），留空就不显示
   membership: [
-    { label: "竖屏壁纸会员群（Q群夸克网盘）", value: "24.9¥", brand: "gold", cta: "联系上方QQ/微信加入会员" },
-    { label: "横屏壁纸会员群（Q群夸克网盘）", value: "16.9¥", brand: "gold", cta: "联系上方QQ/微信加入会员" },
-    { label: "动态壁纸会员群（Q群夸克网盘）", value: "16.9¥", brand: "gold", cta: "联系上方QQ/微信加入会员" }
+    { label: "竖屏壁纸会员群（Q群夸克网盘）", count: "目前 2400+ 张图", value: "24.9¥", brand: "gold", cta: "联系上方QQ/微信加入会员" },
+    { label: "横屏壁纸会员群（Q群夸克网盘）", count: "目前 800+ 张图",  value: "16.9¥", brand: "gold", cta: "联系上方QQ/微信加入会员" },
+    { label: "动态壁纸会员群（Q群夸克网盘）", count: "目前 46+ 个视频",  value: "16.9¥", brand: "gold", cta: "联系上方QQ/微信加入会员" }
   ],
 
   // 会员说明：一段一条。写字符串是普通灰字；

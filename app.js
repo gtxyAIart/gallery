@@ -655,17 +655,28 @@
 
     var k = document.createElement('span');
     k.className = 'icard-k';
-    // 标题里如果有中文括号，括号部分压暗一档，别跟主标题抢
+    // 标题里如果有中文括号，括号部分压暗一档、另起一行，别跟主标题抢
     var labelText = item.label || '';
     var pCut = labelText.indexOf('（');
     if (pCut > 0) {
       k.appendChild(document.createTextNode(labelText.slice(0, pCut)));
+    } else {
+      k.appendChild(document.createTextNode(labelText));
+    }
+
+    // 群名后面的存量徽标，比如「目前 2400+ 张图」；没配就不渲染
+    if (item.count) {
+      var kCount = document.createElement('span');
+      kCount.className = 'icard-count';
+      kCount.textContent = item.count;
+      k.appendChild(kCount);
+    }
+
+    if (pCut > 0) {
       var kSub = document.createElement('span');
       kSub.className = 'icard-k-sub';
       kSub.textContent = labelText.slice(pCut);
       k.appendChild(kSub);
-    } else {
-      k.textContent = labelText;
     }
 
     var v = document.createElement('span');

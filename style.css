@@ -675,6 +675,27 @@ a.icard:hover .icard-arrow {
   color: color-mix(in srgb, var(--brand) 52%, var(--text));
 }
 
+/* 群名后面的存量徽标（如「目前 2400+ 张图」）：
+   跟在群名同一行，做成小药丸，比群名亮一档但不抢价格 */
+.icard-count {
+  align-self: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--brand, var(--text)) 16%, transparent);
+  color: color-mix(in srgb, var(--brand, var(--text)) 52%, var(--text));
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+[data-theme="dark"] .icard-count {
+  background: color-mix(in srgb, var(--brand, var(--text)) 22%, transparent);
+  color: color-mix(in srgb, var(--brand, var(--text)) 55%, #ffffff);
+}
+
 a.icard-brand:hover,
 button.icard-brand:hover {
   border-color: color-mix(in srgb, var(--brand) 58%, transparent);
