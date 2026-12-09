@@ -52,7 +52,8 @@ const SITE = {
     { label: "抖音",    value: "抖音主页",      brand: "douyin",      href: "https://v.douyin.com/SZf9FDnbriw/" },
     { label: "B站 1号", value: "攻藤新一wallpaper", brand: "bilibili", note: "动态壁纸", href: "https://b23.tv/UzzpZhb" },
     { label: "B站 2号", value: "攻藤新一AIart",     brand: "bilibili", note: "竖屏壁纸", href: "https://b23.tv/TtXAW24" },
-    { label: "小红书",  value: "27299521052",       brand: "xiaohongshu", note: "动态壁纸", href: "https://xhslink.com/o/9vSuzKhE3Xs" }
+    { label: "小红书 1号",  value: "攻藤新一wallpaper", brand: "xiaohongshu", note: "动态壁纸", href: "https://xhslink.com/o/9vSuzKhE3Xs" },
+    { label: "小红书 2号",  value: "攻藤新一AIart",     brand: "xiaohongshu", note: "壁纸", href: "https://xhslink.com/o/ATb110A0fYo" }
   ],
 
   /* 会员群：金色卡片，三列大卡片（和联系方式同一套样式）

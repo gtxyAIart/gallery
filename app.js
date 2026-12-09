@@ -408,7 +408,7 @@
     if ((SITE.platforms || []).length) {
       el.appendChild(introSection('各平台账号', SITE.platforms.map(function (p) {
         return introCard(p, false);
-      }), ''));
+      }), 'trio'));
     }
 
     if ((SITE.membership || []).length) {
