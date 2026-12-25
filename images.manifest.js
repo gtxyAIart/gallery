@@ -528,5 +528,21 @@ const IMG_MANIFEST = {
     ],
     "view": "images/view/c-02-cover.webp",
     "full": "images/full/c-02-cover.webp"
+  },
+  "images/c-03-cover.webp": {
+    "w": 959,
+    "h": 1439,
+    "thumb": [
+      [
+        400,
+        "images/thumbs/c-03-cover-400.webp"
+      ],
+      [
+        800,
+        "images/thumbs/c-03-cover-800.webp"
+      ]
+    ],
+    "view": "images/view/c-03-cover.webp",
+    "full": "images/full/c-03-cover.webp"
   }
 };

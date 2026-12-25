@@ -330,5 +330,18 @@ const WORKS = [
     cover: "images/c-02-cover.webp",
     gallery: [],
     desc: []
+  },
+  {
+    id: "c-03",
+    title: "C系列大图集包3号",
+    tags: ["圣诞主题", "C系列"],
+    date: "2026-12-25",
+    tool: "ComfyUI",
+    size: "824 × 1439",
+    hue: 205,
+    cover: "images/c-03-cover.webp",
+    gallery: [],
+    desc: [],
+    packNote: "本图集包包含角色莱欧斯利，达达利亚，法尔伽，菲林斯，艾尔海森，那维莱特，荒泷一斗，白厄，丹恒，万敌，星期日，刃"
   }
 ];
