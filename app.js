@@ -1061,13 +1061,15 @@
     // 加购区：只有单价和加购按钮，没有任何下单 / 付款入口
     var price = workPrice(work);
 
-    // 价格上方一行：这个系列图集里都包含哪几种（按 tags 命中的系列取文案）
+    // 价格上方一行：这个图集包含什么。
+    // 优先用作品自己的 packNote（比如某一件图集包单独说明），否则按系列取 SITE.packNote
     var packSeries = workSeries(work);
     var packMap = (typeof SITE !== 'undefined' && SITE && SITE.packNote) || {};
-    if (packSeries && packMap[packSeries]) {
+    var packText = work.packNote || (packSeries ? packMap[packSeries] : '');
+    if (packText) {
       var packNote = document.createElement('p');
       packNote.className = 'pack-note';
-      packNote.textContent = packMap[packSeries];
+      packNote.textContent = packText;
       detailEl.appendChild(packNote);
     }
 
