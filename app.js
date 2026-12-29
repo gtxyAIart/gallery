@@ -805,14 +805,8 @@
       }), 'wide'));
     }
 
-    if ((SITE.platforms || []).length) {
-      el.appendChild(introSection('各平台账号（点击卡片跳转页面）', SITE.platforms.map(function (p) {
-        return introCard(p, false);
-      }), 'trio'));
-    }
-
     if ((SITE.membership || []).length) {
-      el.appendChild(introSection('成为会员', SITE.membership.map(function (m) {
+      el.appendChild(introSection('成为发电会员', SITE.membership.map(function (m) {
         return introCard(m, true);
       }), 'wide'));
     }
