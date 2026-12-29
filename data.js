@@ -5,11 +5,6 @@
              qr    填二维码图片路径，点卡片会弹窗显示（比如 images/qr/qq-1.webp）
              brand 可选，卡片配色：qq 蓝 / wechat 绿
              href  留空即可；填了 href 就变成普通链接，不会弹二维码
-   platforms 各平台账号，href 填主页链接，点击可跳转
-             note  可选，写一行小字说明（比如「动态壁纸」）
-             brand 可选，卡片配色，五个值：
-                   wechat 绿 / qq 蓝 / douyin 紫 / bilibili 粉 / xiaohongshu 红
-                   不写就是默认的灰白卡片
    filters   作品筛选栏的标签，顺序按这里来（不写就自动收集所有作品的 topic）
              写字符串 = 按钮文字和作品 tags 完全一致
              写 { label, tag } = 按钮显示 label，但用 tag 去匹配作品
@@ -48,13 +43,6 @@ const SITE = {
     { label: "QQ 1号", value: "3082745463",  href: "", qr: "images/qr/qq-1.webp", brand: "qq" },
     { label: "QQ 2号", value: "3770117683",  href: "", qr: "images/qr/qq-2.webp", brand: "qq" },
     { label: "微信",   value: "gtxyAIart2778", href: "", qr: "images/qr/wechat.webp", brand: "wechat" }
-  ],
-
-  platforms: [
-    { label: "B站 1号", value: "攻藤新一wallpaper", brand: "bilibili", note: "动态壁纸", href: "https://b23.tv/UzzpZhb" },
-    { label: "B站 2号", value: "攻藤新一AIart",     brand: "bilibili", note: "竖屏壁纸", href: "https://b23.tv/TtXAW24" },
-    { label: "小红书 1号",  value: "攻藤新一wallpaper", brand: "xiaohongshu", note: "动态壁纸", href: "https://xhslink.com/o/9vSuzKhE3Xs" },
-    { label: "小红书 2号",  value: "攻藤新一AIart",     brand: "xiaohongshu", note: "壁纸", href: "https://xhslink.com/o/ATb110A0fYo" }
   ],
 
   /* 会员群：金色卡片，三列大卡片（和联系方式同一套样式）
