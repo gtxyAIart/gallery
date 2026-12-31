@@ -458,6 +458,16 @@ img { max-width: 100%; }
   color: var(--text-2);
 }
 
+/* 联系方式上方那行「没有免费」提醒：字号对齐 nsfwNote，颜色用发货提示的橙色 */
+.intro-price-note {
+  margin: 18px 0 0;
+  font-size: clamp(16px, 1.7vw, 18px);
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+  color: var(--accent);
+}
+
 .intro-sec { margin-top: 42px; }
 /* 「联系方式 / 各平台账号 / 成为会员」按中标题层级做：
    比正文大、用主文字色、半粗；前面加一道短竖线，扫视时更容易定位 */

@@ -799,6 +799,14 @@
       el.appendChild(nsfw);
     }
 
+    // 联系方式上方那行提醒：颜色同发货提示（橙色），字号同 nsfwNote（留空则不显示）
+    if (SITE.priceNote) {
+      var pnote = document.createElement('p');
+      pnote.className = 'intro-price-note';
+      pnote.textContent = SITE.priceNote;
+      el.appendChild(pnote);
+    }
+
     if ((SITE.contacts || []).length) {
       el.appendChild(introSection('联系方式（点击卡片弹出二维码）', SITE.contacts.map(function (c) {
         return introCard(c, true);
