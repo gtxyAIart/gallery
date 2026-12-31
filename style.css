@@ -458,12 +458,21 @@ img { max-width: 100%; }
   color: var(--text-2);
 }
 
-/* 联系方式上方那行「没有免费」提醒：字号对齐 nsfwNote，颜色用发货提示的橙色 */
+/* 联系方式上方那行「没有免费」提醒：字号对齐 nsfwNote，颜色用发货提示的橙色，
+   外面套一圈橙色边框，做成醒目的提示框 */
 .intro-price-note {
+  display: block;
+  box-sizing: border-box;
+  width: fit-content;
+  max-width: 100%;
   margin: 18px 0 0;
+  padding: 9px 14px;
+  border: 1.5px solid var(--accent);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
   font-size: clamp(16px, 1.7vw, 18px);
   font-weight: 600;
-  line-height: 1.4;
+  line-height: 1.45;
   letter-spacing: 0.01em;
   color: var(--accent);
 }
